@@ -62,20 +62,20 @@ link:https://s01.oss.sonatype.org/content/repositories/snapshots/com/flowlogix/[
 [source,xml]
 .Jakarta EE Components - Maven Example
 ----
-include::../flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
         <groupId>com.flowlogix</groupId>
         <artifactId>flowlogix-jee</artifactId>
         <version><<LATEST>></version>
-include::../flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
 ----
 [source,xml]
 .PrimeFaces JPA LazyDataModel - Maven Example
 ----
-include::../flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
         <groupId>com.flowlogix</groupId>
         <artifactId>flowlogix-datamodel</artifactId>
         <version><<LATEST>></version>
-include::../flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
 ----
 
 === Flow Logix BOM
@@ -94,13 +94,13 @@ See the link:https://maven.apache.org/guides/introduction/introduction-to-depend
 [source,java]
 .Enhanced query and hints example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoParameters,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoParameters,indent=0]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 [source,java]
 .Composable query with customized parameters
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoExtractedParameters,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoExtractedParameters,indent=0]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 
@@ -128,49 +128,49 @@ https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com
 [source,java]
 .Simple DAO Example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/ExampleDAO.java[tags=simpleExampleDAO,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/ExampleDAO.java[tags=simpleExampleDAO,indent=0]
 ----
 [source,java]
 .Injected DAO example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InjectedDAO.java[tags=injectedExampleDAO,ident=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InjectedDAO.java[tags=injectedExampleDAO,ident=0]
 ----
 [source,java]
 .Non-Default annotation example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/NonDefault.java[tags=nonDefault,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/NonDefault.java[tags=nonDefault,indent=0]
 ----
 [source,java]
 .Non-Default EntityManager injection example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InjectedEntityManager.java[tags=injectedEntityManager]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InjectedEntityManager.java[tags=injectedEntityManager]
 ----
 [source,java]
 .Injected DAO with non-default EntityManager
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InjectedNonDefaultDAO.java[tags=injectedNonDefaultExampleDAO,ident=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InjectedNonDefaultDAO.java[tags=injectedNonDefaultExampleDAO,ident=0]
 ----
 [source,java]
 .More complete DAO example that forwards `EntityManager` methods
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/ExampleDelegateDAO.java[tags=delegateDAO]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/ExampleDelegateDAO.java[tags=delegateDAO]
 ----
 [source,java]
 .Non-default EntityManager Producer example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/EntityManagerProducer.java[tags=nonDefaultEntityProducer,ident=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/EntityManagerProducer.java[tags=nonDefaultEntityProducer,ident=0]
 ----
 NOTE: `@NonDefault` annotation can be removed to use it as a Default producer. If there is only one Persistence Unit, `unitName` can be also omitted.
 [source,java]
 .EJB Stateless EntityManager Producer example (optimization)
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/StatelessEntityManagerProducer.java[tags=statelessEntityProducer,ident=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/StatelessEntityManagerProducer.java[tags=statelessEntityProducer,ident=0]
 ----
 The example above works well if `@RequestScope` is unavailable and may work better because of EJB bean pooling optimizations.
 [source,java]
 .Inherited DaoHelper example (not recommeded)
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InheritedDAO.java[tags=inheritedDAO]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/InheritedDAO.java[tags=inheritedDAO]
 ----
 
 [[section-nativequery]]
@@ -179,7 +179,7 @@ include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/Inhe
 [source,java]
 .Native Query Example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=nativeQuery,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=nativeQuery,indent=0]
 ----
 
 [[section-jsf]]
@@ -301,12 +301,12 @@ If those are desired, other libraries do a great job of handling custom converte
 [source,java]
 .Generically and dynamically transform a `String` to any class, throws an exception if failed
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/TypeConverterDemo.java[tags=typeConvert,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/TypeConverterDemo.java[tags=typeConvert,indent=0]
 ----
 [source,java]
 .Convert and check if returned value matches the input after the conversion, without throwing any exceptions
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/TypeConverterDemo.java[tags=checkTypeConvert,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/TypeConverterDemo.java[tags=checkTypeConvert,indent=0]
 ----
 
 .Transform java -> jakarta namespace at run-time (jakartify)
@@ -314,12 +314,12 @@ FlowLogix provides a convenience method for converting strings from `javax` to `
 [source,java]
 .Servlet example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/ui/JakartifyDemo.java[tags=jakartifyServlet,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/ui/JakartifyDemo.java[tags=jakartifyServlet,indent=0]
 ----
 [source,java]
 .Jakarta Faces example
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/ui/JakartifyDemo.java[tags=jakartifyError,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/ui/JakartifyDemo.java[tags=jakartifyError,indent=0]
 ----
 FlowLogix automatically detects which environment it's in, and converts `javax`-based names into `jakarta`-based namespace accordingly. Keep in mind that the environment check occurs at run-time, and not compile time. This method works not only for classes, but also for error messages and other strings.
 
@@ -330,14 +330,14 @@ Generic `serializeAndDeserialize()` method can be used to check the true ability
 [source,java]
 .Check correctness of serialized object
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/SerializeDemo.java[tags=serialize,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/SerializeDemo.java[tags=serialize,indent=0]
 ----
 
 .Read String from Stream easily
 FlowLogix provides an easy way to read a String from any input stream:
 [source,java]
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ReadStringDemo.java[tags=readStringFromStream,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ReadStringDemo.java[tags=readStringFromStream,indent=0]
 ----
 NOTE: The input stream is not closed by the `readString` method
 
@@ -371,13 +371,13 @@ This defaults to `false` and leaves explicit `@Deployment` archives unchanged. E
 [source,java]
 ----
 @Deployment
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=deployMaven,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=deployMaven,indent=0]
 ----
 .Creating ShrinkWrap (Arquillian) tests easily from maven POM file with prod suffix
 [source,java]
 ----
 @Deployment
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=deployMavenSuffix,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=deployMavenSuffix,indent=0]
 ----
 
 .Configuring ShrinkWrap (Arquillian) test artifacts
@@ -387,7 +387,7 @@ include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/Shrink
 .Configure tests for Jakarta Faces production mode
 ----
 @Deployment
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=productionMode,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=productionMode,indent=0]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java#L54[Full Demo on GitHub^]
 
@@ -411,7 +411,7 @@ Above, we also combine `web.xml` manipulation with `jakartify` to be compatible 
 [source,java]
 .Example of manipulation of `persistence.xml` file
 ----
-include::../flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=persistence,indent=0]
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java[tags=persistence,indent=0]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/util/ShrinkWrapDemo.java#L69[Full Demo on GitHub^]
 
@@ -425,7 +425,7 @@ PrimeFaces provides a convenient https://www.javadoc.io/doc/org.primefaces/prime
 [source,xhtml]
 .userviewer.xhtml
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/BasicDataModel.java[tags=basicUsageHtml]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/BasicDataModel.java[tags=basicUsageHtml]
 ----
 [source,java]
 .UserViewer.java
@@ -433,7 +433,7 @@ include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeeda
 @Named
 @ViewScoped
 public class UserViewer implements Serializable {
-include::../flowlogix/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[tags="simpleLazyDataModelUsage"]
+include::../modules/flowlogix/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[tags="simpleLazyDataModelUsage"]
 }
 ----
 https://github.com/flowlogix/flowlogix/tree/main/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[Full Demo on GitHub^]
@@ -457,7 +457,7 @@ NOTE: High-priority application sort is not supported with cursor pagination, an
 @Named
 @ViewScoped
 public class UserViewer implements Serializable {
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/CursorDataModel.java[tags=usage]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/CursorDataModel.java[tags=usage]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[Full Demo on GitHub^]
 
@@ -469,7 +469,7 @@ Above, cursor pagination is used, if the data is either unsorted or sorted by `U
 @Named
 @ViewScoped
 public class UserViewer implements Serializable {
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/DirectCreationDataModel.java[tags=basicUsage]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/DirectCreationDataModel.java[tags=basicUsage]
 }
 ----
 https://github.com/flowlogix/flowlogix/tree/main/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[Full Demo on GitHub^]
@@ -497,7 +497,7 @@ Let's use custom criteria to add address to the default sort:
 [source,java]
 .Add sorting by zip code
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/SortingDataModel.java[tags=sorting]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/SortingDataModel.java[tags=sorting]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/SortingDataModel.java[Full Demo on GitHub^]
 
@@ -505,7 +505,7 @@ Let's use custom filter criteria using `replaceFilter` convenience method. Here 
 [source,java]
 .Show only zip codes greater than filtered field
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/FilteringDataModel.java[tags=filtering]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/FilteringDataModel.java[tags=filtering]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/FilteringDataModel.java[Full Demo on GitHub^]
 
@@ -513,7 +513,7 @@ Optimizer hints can be used to fetch dependent entity relationships in batches. 
 [source,java]
 .Batch query of dependent entities using `IN` query
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/OptimizedDataModel.java[tags=optimized]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/OptimizedDataModel.java[tags=optimized]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/OptimizedDataModel.java[Full Demo on GitHub^]
 
@@ -521,7 +521,7 @@ Results Enricher can be used to post-process the results of the query:
 [source,java]
 .Add a new row to the results
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/EnrichedDataModel.java[tags=enriched]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/EnrichedDataModel.java[tags=enriched]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/EnrichedDataModel.java[Full Demo on GitHub^]
 
@@ -529,7 +529,7 @@ Let's select a specific entity manager for this particular data model, by using 
 [source,java]
 .Using `@LazyModelConfig(entityManagerSelector)` to use a specific persistence unit
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/QualifiedDataModel.java[tags=qualifier]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/QualifiedDataModel.java[tags=qualifier]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/QualifiedDataModel.java[Full Demo on GitHub^]
 
@@ -539,7 +539,7 @@ https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/ja
 [source,java]
 .Use binary value as a primary key representation, using converters
 ----
-include::../flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/ConverterDataModel.java[tags=converter]
+include::../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/ConverterDataModel.java[tags=converter]
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces/ConverterDataModel.java[Full Demo on GitHub^]
 

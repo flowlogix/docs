@@ -1,17 +1,45 @@
 = How to build the documentation (dev mode)
 
+All dependencies are under `modules/`:
+
+* `docs-template` - JBake templates and assets
+* `jbake-maven` - Maven build that runs JBake
+* `flowlogix` - source of the code samples included in the documentation
+
+They can be set up either as git submodules, or as symlinks to existing local checkouts.
+
+== Option 1: Check out the submodules
+
 [source, bash]
-.Update the submodules (optional)
+.Check out the submodules
 ----
-$ git submodule update --init --remote --recursive
+git submodule update --init --remote --recursive
 ----
+
+== Option 2: Symlink to local checkouts
+
+Use this when you already have `docs-template`, `jbake-maven` and `flowlogix` checked out locally,
+so changes made there show up in the documentation right away.
+By default, the script expects them to be checked out next to this repository.
+Otherwise, pass the directory that contains them as an argument.
+
+[source, bash]
+.Create `modules/` with symlinks to local checkouts
+----
+./link-modules.sh
+----
+
+To switch between the two options, move `modules/` out of the way and set it up again the other way.
+
+== Build
+
 [source, bash]
 .Host a local JBake server on port 8820 that will watch for changes
 ----
-$ jbake -b -s . jbake-maven/target/output
+jbake -b -s . modules/jbake-maven/target/output
 ----
 [source, bash]
 .Or, you can generate the documentation via maven (one-time build)
 ----
-$ mvnd generate-resources -Dsass.skip -f jbake-maven
+mvnd generate-resources -Dsass.skip -Droot.dir=../.. -f modules/jbake-maven
 ----

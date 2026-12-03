@@ -1,9 +1,9 @@
 [submodule "docs-template"]
-	path = docs-template
+	path = modules/docs-template
 	url = git@github.com:flowlogix/docs-template.git
 [submodule "jbake-maven"]
-	path = jbake-maven
+	path = modules/jbake-maven
 	url = git@github.com:flowlogix/jbake-maven.git
 [submodule "flowlogix"]
-	path = flowlogix
+	path = modules/flowlogix
 	url = git@github.com:flowlogix/flowlogix.git
