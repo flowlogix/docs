@@ -104,6 +104,15 @@ include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jee
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 
+.Composable filters
+Calling `where()` in more than one `QueryEnhancement` replaces the earlier restriction, so only the last filter applies. Filters created with `QueryEnhancement.filter()` are combined with `AND` instead. Independent filters can then be composed with `andThen()`, in any order, and passed to `findAll()`, `findRange()` and `count()`. `JPALazyDataModel` applies its filters the same way.
+[source,java]
+.Composable filters example
+----
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoComposableFilters,indent=0]
+----
+https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
+
 There are many ways to implement the Data-Access-Object pattern in Java. Most of them require to implement an interface, have some kind of bytecode generation magic or inherit from a base class. FlowLogix takes a different approach. The amount of magic is totally up to the developers. If none of the below approaches work, your DAO can simply inherit from `InheritableDaoHelper`, and initialize the `jpaFinder` protected field in your `@PostConstruct` method.
 
 You can leverage Project Lombok @Delegate annotation to transparently implement Data Access Objects without any specific requirements. Alternatively, developers can write manual forwarder methods, dynamic proxies, or
