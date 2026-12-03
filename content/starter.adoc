@@ -8,6 +8,8 @@
 [[section-introduction]]
 == A standards-based project, ready to build on
 
+image::https://dl.flowlogix.com/releases/jstarter/icon.png[JStarter logo,128,128,role=right]
+
 Start with a simple, batteries-included Jakarta EE project instead of spending
 time assembling a Maven structure and wiring common integrations by hand. The
 generated project uses standard Java, Jakarta EE, and Maven conventions, with

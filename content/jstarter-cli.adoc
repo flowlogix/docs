@@ -8,6 +8,8 @@
 [[section-introduction]]
 == Create a standards-based project from the command line
 
+image::https://dl.flowlogix.com/releases/jstarter/icon.png[JStarter logo,128,128,role=right]
+
 JStarter is a command-line tool that creates complete, testable Java and Jakarta EE
 projects. Its `jstarter` command generates the same simple, batteries-included project as the
 link:https://docs.flowlogix.com/starter[web starter^]. The generated application follows standard Java, Jakarta EE, and Maven

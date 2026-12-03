@@ -8,6 +8,8 @@
 [[section-introduction]]
 == Give your coding agent project context
 
+image::https://dl.flowlogix.com/releases/jstarter/icon.png[JStarter logo,128,128,role=right]
+
 Without project-specific guidance, an AI coding agent may need repeated
 instructions about how to create a project and maintain its build. Flow Logix
 skills give the agent reusable guidance for those tasks, so you can spend less
