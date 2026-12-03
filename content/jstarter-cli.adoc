@@ -59,7 +59,7 @@ Amazon Linux 2023, or current Fedora. Older glibc distributions are not supporte
 not in the package repositories. See <<section-install-musl>>.
 
 |Windows
-|x64 (packages are waiting for review, see <<section-install-windows>>). The zip includes the Visual C++ runtime
+|x64, with Chocolatey (see <<section-install-windows>>). The zip includes the Visual {cpp} runtime
 that the executable needs, so there is nothing else to install.
 |===
 
@@ -101,12 +101,20 @@ glibc-based Linux distributions that are too old for the packages above.
 [[section-install-windows]]
 === Windows
 
-Use <<section-install-jbang,JBang>> for now. The `winget` and Chocolatey packages
-have been submitted and are waiting for review.
+With link:https://chocolatey.org/install[Chocolatey^], from an administrator shell:
 
-The Windows zip on the GitHub releases includes the Visual C++ runtime files (`vcruntime140.dll` and
+[source,shell]
+----
+choco install jstarter -y
+----
+
+To update to a new release, run `choco upgrade jstarter -y`. Chocolatey reviews each new version before
+it can be installed, so it may be a few days behind the other channels. The `winget` package has been
+submitted and is waiting for review. Until then, you can also use <<section-install-jbang,JBang>>.
+
+The Windows zip on the GitHub releases includes the Visual {cpp} runtime files (`vcruntime140.dll` and
 `vcruntime140_1.dll`) next to `jstarter.exe`. Keep them in the same folder. Without them, a Windows
-installation that lacks the Visual C++ Redistributable exits silently with code `-1073741515`.
+installation that lacks the Visual {cpp} Redistributable exits silently with code `-1073741515`.
 
 [[section-install-jbang]]
 === Any platform with JBang
