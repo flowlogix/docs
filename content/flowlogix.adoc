@@ -113,7 +113,7 @@ include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jee
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 
-`CriteriaExtensions.restrict(query, restriction)` is the same operation on a `CriteriaQuery` directly. With Lombok's `@ExtensionMethod(CriteriaExtensions.class)` on the class, it is called as if `CriteriaQuery` declared it, as an additive alternative to `where()`.
+`QueryEnhancement.filter()` creates a reusable filter that can be shared between find and count queries and composed with `andThen()`. `CriteriaExtensions.restrict(query, restriction)` is the operation underneath it: it adds a restriction to a `CriteriaQuery` you already have, in place, with or without a finder. With Lombok's `@ExtensionMethod(CriteriaExtensions.class)` on the class, it is called as if `CriteriaQuery` declared it, as an additive alternative to `where()`.
 [source,java]
 .Additive restrictions example
 ----
