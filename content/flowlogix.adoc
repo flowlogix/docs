@@ -122,7 +122,7 @@ include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jee
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 
 .Criteria queries from a function
-`createQuery(criteria)` creates a query that selects the entity and passes the `CriteriaQuery` and its `Root` to a function, which adds restrictions and ordering. The functions are plain `BiConsumer` instances, composed with `andThen()`, and the same function can be passed to `getResultCount(criteria)` to count the results.
+`createQuery(criteria)` creates a query that selects the entity and passes the `CriteriaQuery` and its `Root` to a function, which adds restrictions and ordering. The function is a plain `BiConsumer`, usually written as a lambda in place. To share one function between find and count queries, use `QueryEnhancement` as shown above.
 [source,java]
 .Criteria query from a function example
 ----
