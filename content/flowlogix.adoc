@@ -113,6 +113,14 @@ include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jee
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 
+`CriteriaExtensions.restrict(query, restriction)` is the same operation on a `CriteriaQuery` directly. With Lombok's `@ExtensionMethod(CriteriaExtensions.class)` on the class, it is called as if `CriteriaQuery` declared it, as an additive alternative to `where()`.
+[source,java]
+.Additive restrictions example
+----
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoRestrict,indent=0]
+----
+https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
+
 .Criteria queries from a function
 `createQuery(criteria)` creates a query that selects the entity and passes the `CriteriaQuery` and its `Root` to a function, which adds restrictions and ordering. The functions are plain `BiConsumer` instances, composed with `andThen()`, and the same function can be passed to `getResultCount(criteria)` to count the results.
 [source,java]
