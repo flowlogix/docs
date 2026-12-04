@@ -1,0 +1,9 @@
+[.support]
+****
+*Need a hand?* Flow Logix builds and maintains these tools, and offers
+link:https://flowlogix.com/services.html#maintenance_and_support_contracts[support and maintenance contracts^]
+with direct access to the maintainers.
+We can adopt them in your existing projects, or set up new ones for you.
+
+link:https://flowlogix.com/contact[Contact Flow Logix^,role=support__cta]
+****

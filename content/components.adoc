@@ -1,0 +1,119 @@
+:jbake-title: Jakarta EE Components
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: The building blocks every Jakarta EE application ends up writing by hand, ready to use. No framework, no base classes.
+:jbake-keywords: docs jee jakarta-ee jakartaee dao jpalazydatamodel primefaces jpa components cdi java-ee javaee lazydatamodel
+
+:toc:
+:sectanchors:
+
+Jakarta EE, PrimeFaces and OmniFaces cover almost everything a web application needs.
+Flow Logix provides the few pieces that are still missing, so you don't write them as boilerplate in every project,
+and stays out of your way otherwise.
+
+[[section-introduction-and-features]]
+== What's included
+
+[cols="1,2"]
+|===
+| Area | What you get
+
+| link:jpa[Data access with JPA]
+| Composable `findAll()`, `findRange()` and `count()` queries, and Data Access Objects built by delegation instead of inheritance.
+Type-safe native SQL queries through generics.
+
+| link:lazy-data-model[PrimeFaces Lazy Data Model]
+| An injectable JPA model for PrimeFaces DataTable, with cursor pagination.
+It works in clustered sessions without requiring entities to be serializable.
+
+| link:faces[Jakarta Faces configuration]
+| Development mode by default, minified assets in production, development-only Facelets settings,
+automatic setup of OmniFaces' `UnmappedResourceHandler` and PrimeFaces font MIME types.
+
+| link:testing[Integration testing]
+| Arquillian deployments created from your Maven POM without any configuration,
+and helpers that adjust `web.xml`, `persistence.xml` and other files in test archives.
+
+| link:utilities[Utilities]
+| Convert strings to any type, translate `javax` names to `jakarta`, test that objects really serialize, and read streams into strings.
+|===
+
+[[section-architecture]]
+== Design principles
+
+Flow Logix is not a framework.
+It follows the Jakarta EE design philosophy and works alongside MicroProfile, Jakarta EE, OmniFaces and PrimeFaces,
+aiming to be as unintrusive and automatic as possible, with the fewest requirements.
+
+Simplicity comes first.
+You don't have to inherit from base classes or implement interfaces unless absolutely necessary,
+and annotations are used sparingly, so they add as little cognitive load as possible.
+
+[[section-lombok]]
+=== Do I need Project Lombok?
+
+No. The library uses Lombok internally to avoid boilerplate code, but your code doesn't need to depend on it.
+That said, Lombok is very useful and highly recommended: Java now has many features that were once only available through Lombok,
+but Lombok still offers many that Java doesn't.
+
+[[section-installation]]
+== Installation
+
+Releases are published to
+link:https://central.sonatype.com/search?smo=true&q=com.flowlogix&sort=published[Maven Central^], and snapshots to the
+link:https://s01.oss.sonatype.org/content/repositories/snapshots/com/flowlogix/[Maven Central snapshot repository^].
+
+[source,xml]
+.Jakarta EE Components
+----
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
+        <groupId>com.flowlogix</groupId>
+        <artifactId>flowlogix-jee</artifactId>
+        <version><<LATEST>></version>
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
+----
+
+[source,xml]
+.PrimeFaces JPA Lazy Data Model
+----
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
+        <groupId>com.flowlogix</groupId>
+        <artifactId>flowlogix-datamodel</artifactId>
+        <version><<LATEST>></version>
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
+----
+
+TIP: New projects created with the link:starter[project starter] already include these dependencies.
+
+[[section-compatibility]]
+=== Compatibility
+
+[cols="1,1,2"]
+|===
+| Version | Java | Jakarta EE
+
+| 6.x and later
+| 17 or newer
+| Jakarta EE 9 and later. No classifier is required.
+
+| 5.x
+| 11 or newer
+| Java EE 8 and Jakarta EE 8 and later.
+For Jakarta EE 9 and later (the `jakarta.*` namespace), use the `jakarta` Maven classifier.
+|===
+
+[[section-bom]]
+=== Flow Logix BOM
+
+The Flow Logix Bill of Materials declares compatible versions of all the required dependencies.
+It is included automatically when you use the link:base-pom[Flow Logix Base POM].
+See the link:https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#bill-of-materials-bom-poms[Maven documentation^]
+for more about BOMs.
+
+[[section-api-reference]]
+== API reference
+
+* link:https://javadoc.io/doc/com.flowlogix/flowlogix-jee[Jakarta EE Components Javadoc^]
+* link:https://javadoc.io/doc/com.flowlogix/flowlogix-datamodel[PrimeFaces JPA Lazy Data Model Javadoc^]
+
+include::../snippets/support.adoc[]

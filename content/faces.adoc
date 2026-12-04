@@ -1,0 +1,176 @@
+:jbake-title: Jakarta Faces Configuration
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Sensible Jakarta Faces defaults for development and production, set up as soon as the library is on your classpath.
+:jbake-keywords: docs jakarta faces jsf project_stage minified facelets omnifaces primefaces web.xml
+
+:toc:
+:sectanchors:
+
+Some of these features work as soon as Flow Logix is in your application.
+The others are enabled with one setting.
+
+[cols="3,2"]
+|===
+| Feature | How to enable
+
+| <<section-jsf,Development mode by default>>
+| Automatic
+
+| <<section-minified,Minified assets in production>>
+| `faces-config.xml`
+
+| <<section-refresh-period,Facelets refresh in development>>
+| Automatic
+
+| <<section-buffer-size,Larger Facelets buffer in development>>
+| `web.xml` parameter
+
+| <<section-omnifaces,OmniFaces `UnmappedResourceHandler`>>
+| `web.xml` parameter
+
+| <<section-primefaces,PrimeFaces font MIME types>>
+| Automatic
+|===
+
+[[section-jsf]]
+== Development mode by default
+
+Jakarta Faces runs in production mode by default, and most applications switch to development mode by editing `web.xml`,
+which makes it hard to switch between development and production per environment.
+Flow Logix sets development mode up automatically, through `web-fragment.xml`, and lets you switch to production mode with JNDI.
+
+NOTE: Special entries in `web.xml`, `glassfish-web.xml` or any other container-specific configuration are no longer required, and can be removed.
+
+To switch to production mode with Payara or GlassFish, on Jakarta EE 9 or later:
+
+[source,shell]
+----
+asadmin create-custom-resource --resType=java.lang.String \
+    --factoryClass=org.glassfish.resources.custom.factory.PrimitivesAndStringFactory faces/ProjectStage
+asadmin set resources.custom-resource.faces/ProjectStage.property.value=Production
+----
+
+With Jakarta EE 8, Java EE 8 or earlier, replace `faces/` with `jsf/`.
+
+[[section-minified]]
+== Minified assets in production
+
+Most applications want to serve minified JavaScript and CSS outside development mode.
+`MinimizedHandler` does this by inserting `min` into the names of the assets,
+for example `resource.js` becomes `resource.min.js`, and `resource.css` becomes `resource.min.css`.
+It works with build tools that generate the minified files for you, such as the
+link:https://samaxes.github.io/minify-maven-plugin[Minify Maven Plugin^].
+
+[source,xml]
+.faces-config.xml
+----
+<application>
+    <resource-handler>com.flowlogix.ui.MinimizedHandler</resource-handler>
+</application>
+----
+
+Jakarta Faces resources then resolve to their minified versions:
+
+[source,xml]
+.index.xhtml: resolves to `myjavascript.min.js`
+----
+<h:outputScript name="myjavascript.js"/>
+----
+
+[source,css]
+.Resolves to `other.min.css`
+----
+@import url("#{resource['css/other.css']}");
+----
+
+[[section-minified-config]]
+=== Change what is minified
+
+By default, only resources with the `css` and `js` extensions are resolved, and `min` is inserted before the original extension.
+Both are configurable with `web.xml` context parameters.
+
+[source,xml]
+.web.xml: resolve `mycss.css` to `mycss.minimized.css` instead of `mycss.min.css`
+----
+<context-param>
+    <param-name>com.flowlogix.MINIMIZED_PREFIX</param-name>
+    <param-value>minimized</param-value>
+</context-param>
+----
+
+[source,xml]
+.web.xml: change which extensions are resolved (the default is `css, js`)
+----
+<context-param>
+    <param-name>com.flowlogix.MINIMIZED_FILE_TYPES</param-name>
+    <param-value>css, js, tsx, sass, scss, less</param-value>
+</context-param>
+----
+
+[[section-refresh-period]]
+== Facelets refresh in development
+
+Jakarta Faces caches Facelets templates for 2 seconds in development mode, and indefinitely in production mode.
+In development mode, Flow Logix sets `jakarta.faces.FACELETS_REFRESH_PERIOD` to zero, which disables the cache completely.
+This is critical for live reload.
+
+To keep the cache in development mode, set this parameter, which has no effect in production mode:
+
+[source,xml]
+.web.xml
+----
+<!-- Optional. The default is true in development mode, false otherwise -->
+<context-param>
+    <param-name>com.flowlogix.faces.DISABLE_CACHE</param-name>
+    <param-value>false</param-value>
+</context-param>
+----
+
+[[section-buffer-size]]
+== Larger Facelets buffer in development
+
+Jakarta Faces uses a 1 KB Facelets buffer by default, which is often too small in development.
+If an error occurs in a Facelets template, the buffer fills up before the error page can be rendered,
+and the browser shows a blank or incomplete page instead of the error.
+
+Flow Logix can raise `jakarta.faces.FACELETS_BUFFER_SIZE` for you, in development mode only.
+To enable it, set this parameter. The value is in kilobytes.
+
+[source,xml]
+.web.xml: a 64 KB buffer in development mode
+----
+<context-param>
+    <param-name>com.flowlogix.set-facelet-buffer-size</param-name>
+    <param-value>64</param-value>
+</context-param>
+----
+
+[[section-omnifaces]]
+== OmniFaces `UnmappedResourceHandler`
+
+link:https://showcase.omnifaces.org/resourcehandlers/UnmappedResourceHandler[OmniFaces' `UnmappedResourceHandler`^]
+ordinarily needs both a `servlet-mapping` in `web.xml` and an entry in `faces-config.xml`.
+Flow Logix configures the servlet container to include all unmapped resources instead,
+so you don't need a `Faces Servlet` mapping in `web.xml` at all. To enable it:
+
+[source,xml]
+.web.xml
+----
+<context-param>
+    <param-name>com.flowlogix.add-unmapped-resources</param-name>
+    <param-value>true</param-value>
+</context-param>
+----
+
+[[section-primefaces]]
+== PrimeFaces font MIME types
+
+PrimeFaces includes fonts in your application, but most servlet containers don't know their file extensions.
+Flow Logix adds those MIME types automatically, so you don't need `mime-mapping` entries in `web.xml`,
+and warnings like this one no longer appear in the logs:
+
+[source]
+----
+WARNING: JSF1091: No mime type could be found for file font1.woff2
+----

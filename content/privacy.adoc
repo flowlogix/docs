@@ -1,9 +1,10 @@
-:jbake-title: Flow Logix Privacy Policy
+:jbake-title: Privacy Policy
 :jbake-type: page_toc
 :jbake-status: published
 :jbake-keywords: flowlogix jstarter privacy policy
 
 :toc:
+:sectanchors:
 
 [[section-introduction]]
 == Privacy policy

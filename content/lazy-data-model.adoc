@@ -1,0 +1,260 @@
+:jbake-title: PrimeFaces Lazy Data Model
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Turn a JPA entity into a lazy-loaded PrimeFaces table with paging, sorting, filtering and cursor pagination, in a few lines of code.
+:jbake-keywords: docs primefaces datatable lazydatamodel jpalazydatamodel jpa cursor pagination jakarta-ee
+
+:toc:
+:sectanchors:
+:demo: https://github.com/flowlogix/flowlogix/tree/main/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces
+:src: ../modules/flowlogix/flowlogix-datamodel/src/demo/java/com/flowlogix/demo/jeedao/primefaces
+
+`JPALazyDataModel` connects a PrimeFaces DataTable to JPA with very little code.
+You can `@Inject` it, it needs no inheritance, and it is built on the same
+link:jpa[`JPAFinder`] queries as the rest of Flow Logix.
+
+It is fully serializable, so it works in clustered sessions such as those of Payara and Hazelcast.
+Your entity classes and the model's initialization lambdas don't need to be serializable themselves.
+
+[[section-jpa-lazymodel]]
+== Why not PrimeFaces' own JPA model?
+
+PrimeFaces now provides its own
+link:https://www.javadoc.io/doc/org.primefaces/primefaces/latest/org/primefaces/model/JpaLazyDataModel.html[`JpaLazyDataModel`^].
+`JPALazyDataModel` predates it, and is easier to use and more compact.
+Its biggest advantage is that the model can be injected with CDI.
+
+[[section-install]]
+== Installation
+
+[source,xml]
+----
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
+        <groupId>com.flowlogix</groupId>
+        <artifactId>flowlogix-datamodel</artifactId>
+        <version><<LATEST>></version>
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
+----
+
+[[section-usage]]
+== Basic usage
+
+Point the DataTable at the model:
+
+[source,xhtml]
+.userviewer.xhtml
+----
+include::{src}/BasicDataModel.java[tags=basicUsageHtml]
+----
+
+Then inject the model into a view-scoped bean:
+
+[source,java]
+.UserViewer.java
+----
+@Named
+@ViewScoped
+public class UserViewer implements Serializable {
+include::../modules/flowlogix/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[tags="simpleLazyDataModelUsage"]
+}
+----
+
+This model filters case-insensitively.
+You can configure it further in a `@PostConstruct` method, with `initialize()` and the builder methods described below.
+
+[.source-link]
+See the complete link:https://github.com/flowlogix/flowlogix/tree/main/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[UserViewer.java^].
+
+[[section-direct-creation]]
+=== Create the model without injection
+
+[source,java]
+.UserViewer.java
+----
+@Named
+@ViewScoped
+public class UserViewer implements Serializable {
+include::{src}/DirectCreationDataModel.java[tags=basicUsage]
+}
+----
+
+[[section-options]]
+== Configuration options
+
+Only `entityClass` is required. Everything else is optional.
+
+[cols="2,5"]
+|===
+| Option | Description
+
+| `entityManager`
+| An `EntityManager` `Supplier`. By default, it is injected with CDI.
+
+| `entityManagerQualifiers`
+| Qualifier annotations that select the `EntityManager` to inject.
+
+| `caseSensitiveFilter`
+| Whether filtering `String` values is case-sensitive. The default is `true`.
+
+| `filterCaseConversion`
+| `UPPER` or `LOWER`: how values are converted for case-insensitive filtering. The default is `UPPER`.
+
+| `wildcardSupport`
+| Whether wildcards are supported in `EXACT` and other `String` queries. The default is `false`.
+
+| `joinType`
+| The `jakarta.persistence.criteria.JoinType` used for dotted (nested) field references in filters and sorting.
+The default is `LEFT`, so entities whose to-one associations are null are still returned when sorting or filtering on those associations' columns.
+Use `INNER` (or `@LazyModelConfig(innerJoins = true)`) only if your application deliberately relies on inner join semantics.
+
+| `sorter`
+| Additional or replacement sort criteria.
+
+| `filter`
+| Additional or replacement filter criteria.
+
+| `optimizer`
+| Further customizations of the queries, such as JPA hints. Works together with `JPAFinder`.
+
+| `cursor`
+| Use <<section-jpa-lazymodel-cursor-pagination,cursor pagination>> instead of offset pagination.
+
+| `resultEnricher`
+| A transformation of the query results, such as adding or changing the rows the model displays.
+
+| `converter`
+| A `Function` that converts the `String` form of a primary key into a primary key object. Needed only if the default is insufficient.
+
+| `keyConverter`
+| A `Function` that converts an entity into its primary key, in `String` form. Needed only if the default is insufficient.
+|===
+
+NOTE: Dotted (nested) field references, such as `address.city`, share a single `LEFT` join per query between filter, sort and count criteria.
+Filtering over a to-many association uses `DISTINCT` (and `COUNT(DISTINCT ...)` for the count query),
+so each matching entity is returned exactly once, and `count()` always agrees with the paged rows.
+
+[[section-customize]]
+== Customize the model
+
+[[section-sorting]]
+=== Sorting
+
+Add the zip code to the default sort with custom criteria:
+
+[source,java]
+----
+include::{src}/SortingDataModel.java[tags=sorting]
+----
+
+[[section-filtering]]
+=== Filtering
+
+Replace a filter with the `replaceFilter` convenience method.
+Here, only zip codes greater than the one in the filter are returned:
+
+[source,java]
+----
+include::{src}/FilteringDataModel.java[tags=filtering]
+----
+
+[[section-optimizer]]
+=== Batch fetching with optimizer hints
+
+Optimizer hints can fetch dependent entities in batches, with an `IN` query.
+The `UnaryOperator` should return the same `TypedQuery` instance it was given, in the fluent style:
+
+[source,java]
+----
+include::{src}/OptimizedDataModel.java[tags=optimized]
+----
+
+[[section-enricher]]
+=== Post-processing results
+
+A results enricher can post-process the query results. This one adds a row:
+
+[source,java]
+----
+include::{src}/EnrichedDataModel.java[tags=enriched]
+----
+
+[[section-qualifier]]
+=== Selecting a persistence unit
+
+Use `@LazyModelConfig(entityManagerSelector)` with a CDI qualifier to choose the `EntityManager` for this model:
+
+[source,java]
+----
+include::{src}/QualifiedDataModel.java[tags=qualifier]
+----
+
+[[section-converters]]
+=== Primary key converters
+
+PrimeFaces' `LazyDataModel` converts between entities and the `String` form of their primary keys,
+in `getRowKey(String)` and `getRowKey(TT)`.
+Default converters are provided. If they aren't sufficient, override them with the `converter` and `keyConverter` builder methods.
+This example represents the primary key as a binary value:
+
+[source,java]
+----
+include::{src}/ConverterDataModel.java[tags=converter]
+----
+
+[.source-link]
+All the examples in this section are in the link:{demo}[demo sources on GitHub^].
+
+[[section-jpa-lazymodel-cursor-pagination]]
+== Cursor pagination
+
+With large datasets, cursor pagination performs better than offset pagination. It also works with infinite scroll.
+It requires Flow Logix DataModel 11.2 or newer.
+
+To use it, add `cursor(CursorPagination.create(List<Field>, ...))` to the model's initializer.
+The order of the fields matters:
+
+* The first field is the default cursor and the unique tiebreaker.
+When the user hasn't chosen a sort order, the data is sorted by this field, which cursor pagination requires.
+* When the user sorts by another field in the list, that field may be used as the cursor instead.
+* When the user sorts by a field that isn't in the list, the model falls back to offset pagination.
+
+Cursor pagination works best when the fields used for sorting are indexed in the database.
+
+[source,java]
+.UserViewer.java
+----
+@Named
+@ViewScoped
+public class UserViewer implements Serializable {
+include::{src}/CursorDataModel.java[tags=usage]
+----
+
+Here, cursor pagination is used when the data is unsorted, or sorted by `UserEntity.id`.
+
+NOTE: A high-priority application sort is not supported with cursor pagination, and is ignored when it is enabled,
+because the high-priority sort would have to be the same as the cursor field, and changing it would cause unexpected behavior.
+
+[[section-cursor-how]]
+=== How it works
+
+Offset pagination becomes slower as the offset grows.
+Cursor pagination instead remembers the position of the last row seen (the cursor) and uses it as additional criteria to fetch the next page,
+so the database can go straight to the next rows. This keeps response times fast, especially with large datasets.
+
+Each time a page of data arrives, its last cursor value is cached.
+Keep cursor values small, such as an integer, UUID or short string, so the cursor cache doesn't use too much memory.
+Cache eviction can be configured with the `evictCursor*` and `*CursorWindowSize` parameters.
+
+The cursor position is an ordering tuple: the value of the sort column on the last row of the page,
+plus the value of the first configured field on the same row.
+The first configured field must be stable and unique (such as `id` or `createdDate`),
+because it is appended to every cursor query's `ORDER BY` as an ascending tiebreaker, which makes the ordering total.
+The cursor predicate is then lexicographic:
+
+[source]
+----
+sort > value OR (sort = value AND tiebreaker > tiebreakerValue)
+----
+
+It is reversed for descending order, so rows whose sort value equals the value at the page boundary are never skipped or repeated,
+even when the sort column has duplicates that span a page boundary.

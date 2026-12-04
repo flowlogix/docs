@@ -1,0 +1,140 @@
+:jbake-title: Integration Testing with Arquillian
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Integration and UI tests against real Payara or GlassFish servers, with no deployment method, no server code and no configuration to write.
+:jbake-keywords: docs arquillian shrinkwrap integration testing jakarta-ee maven web.xml persistence.xml
+
+:toc:
+:sectanchors:
+:demo: https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/util
+:src: ../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/util
+
+Flow Logix removes most of the setup from Arquillian and ShrinkWrap tests.
+Deployments are created from your Maven POM, and `ShrinkWrapManipulator` adjusts test archives when a test needs something different.
+
+TIP: The link:depchains[`integration-test` dependency chain] brings in Arquillian, Testcontainers and everything else these tests need.
+
+[[section-auto-deployment]]
+== Automatic deployments
+
+If a test class (or the `@ArquillianSuiteDeployment` class) has no `@Deployment` method,
+Flow Logix creates the deployment automatically from the Maven POM file.
+One deployment is created for each `@OperateOnDeployment` name that has no matching `@Deployment` method,
+or a single default one if there are none.
+
+The archive type comes from the POM's `<packaging>`: `war`, `jar`, `ejb`, `ear` or `rar`.
+
+[[section-slf4j]]
+=== Package SLF4J
+
+To package SLF4J in automatically created WAR deployments, opt in through `arquillian.xml`:
+
+[source,xml]
+.arquillian.xml
+----
+<extension qualifier="flowlogix">
+    <property name="packageSlf4j">true</property>
+</extension>
+----
+
+This defaults to `false`, and leaves explicit `@Deployment` archives unchanged.
+Enabling it calls `ShrinkWrapManipulator.packageSlf4j()`, which packages the SLF4J APIs.
+The provider implementation and its dependencies must be available in the deployment,
+which is the default with the Flow Logix link:base-pom[Base POM] and link:depchains[dependency chains].
+
+[[section-custom-deployment]]
+== Customize a deployment
+
+Write a `@Deployment` method only when the deployment needs to be customized.
+It can still start from the Maven POM:
+
+[source,java]
+.Create a deployment from the Maven POM
+----
+@Deployment
+include::{src}/ShrinkWrapDemo.java[tags=deployMaven,indent=0]
+----
+
+[source,java]
+.Create a deployment from the Maven POM, with a `prod` suffix
+----
+@Deployment
+include::{src}/ShrinkWrapDemo.java[tags=deployMavenSuffix,indent=0]
+----
+
+The `createDeployment(Class)` variants specify the archive type explicitly.
+
+[[section-web-xml]]
+=== Change `web.xml`
+
+`webXmlXPath()` takes a `List<Action>` and changes the archive's `web.xml` to get the test configuration you need.
+For example, to run an archive in Jakarta Faces production mode, change its `context-param`:
+
+[source,java]
+.Configure a test for Jakarta Faces production mode
+----
+@Deployment
+include::{src}/ShrinkWrapDemo.java[tags=productionMode,indent=0]
+----
+
+`getContextParamValue()` is a shorthand for the XPath of a `web.xml` context parameter (`<context-param>`):
+
+[source]
+----
+//web-app/context-param[param-name = 'jakarta.faces.PROJECT_STAGE']/param-value
+----
+
+The second parameter is a `Consumer` of the DOM `Node`, so you can change the element directly.
+The example also uses link:utilities#section-jakartify[`jakartify()`] to work with both Jakarta EE 8 and 9.
+
+[[section-persistence-xml]]
+=== Change `persistence.xml`
+
+Maven filtering can resolve a versioned entities JAR in `persistence.xml`, but ShrinkWrap doesn't apply it,
+because it builds the archive with its own mechanism:
+
+[source,xml]
+.persistence.xml
+----
+<persistence>
+    <persistence-unit>
+        <jar-file>entities-${project.version}.jar</jar-file>
+    </persistence-unit>
+</persistence>
+----
+
+Instead, make the substitution in the deployment method:
+
+[source,java]
+.Change `persistence.xml`
+----
+include::{src}/ShrinkWrapDemo.java[tags=persistence,indent=0]
+----
+
+[[section-any-xml]]
+=== Change any XML file
+
+`webXmlXPath()` and `persistenceXmlXPath()` are built on `manipulateXml()`,
+which you can use to transform any XML file in the archive.
+
+[.source-link]
+See the complete link:{demo}/ShrinkWrapDemo.java[ShrinkWrapDemo.java^].
+
+[[section-https]]
+== Test over HTTPS
+
+Arquillian uses plain HTTP by default, but some tests need TLS.
+`toHttpsURL(url)` converts a URL to its HTTPS equivalent, using the port in the `httpsPort` system property, or 8181 by default.
+If that property and port don't suit you, `toHttpURL(url, sslPortPropertyName, defaultPort)` lets you choose both.
+
+For example, with this command, `toHttpsURL("http://host/index.html")` returns `https://host:8282/index.html`:
+
+[source,shell]
+----
+mvn verify -DhttpsPort=8282
+----
+
+[[section-further-reading]]
+== Further reading
+
+* link:https://foojay.io/today/no-boilerplate-jee-testing/[Zero-Boilerplate Tests of Database and UI, with TestContainers, FlowLogix and Jakarta EE^], on foojay.io

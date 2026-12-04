@@ -1,0 +1,66 @@
+:jbake-title: No-Boilerplate Java
+:jbake-type: home
+:jbake-status: published
+:jbake-description: Flow Logix takes the build, test, data access and CRUD plumbing out of your code. Less code means less to maintain, less to secure and fewer AI tokens to pay for.
+:jbake-keywords: docs jee jakarta-ee jakartaee dao jpalazydatamodel primefaces jpa components cdi starter maven parent pom
+
+[.actions]
+link:https://start.flowlogix.com[Generate a project,role="button primary"]
+link:why-flowlogix[Why Flow Logix,role=button]
+
+[[section-quick-start]]
+== Quick start
+
+Generate a project with the link:https://start.flowlogix.com[project starter^], then run it from the generated directory.
+Only a JDK is required.
+
+[source,shell]
+----
+./mvnw package server:dev
+----
+
+// Each card is a list item: its link becomes the card title, and the text after "+" its description.
+
+[[section-why]]
+== Why Flow Logix
+
+[.cards]
+* link:why-flowlogix#section-whole-journey[The whole journey, not one layer] +
+Unique in the industry: starter, build, dependencies, tests, libraries and dev loop, designed to work together.
+* link:why-flowlogix#section-thousands-of-lines[Thousands of lines, gone] +
+Your pom.xml holds a name, a parent and dependencies. Tests need no deployment code.
+* link:why-flowlogix#section-ai-tokens[Lower costs, fewer AI tokens] +
+Less code to maintain and secure, and less for your coding agent to read and write.
+
+[[section-start]]
+== No-boilerplate projects
+
+[.cards]
+* link:starter[Project Starter] +
+A ready-to-build Jakarta EE or Quarkus project in under a minute, with tests already set up.
+* link:jstarter-cli[JStarter CLI] +
+Create the same project from your terminal or from scripts.
+* link:skills[Agent Skills] +
+Your coding agent sets up projects and builds without generating boilerplate in the first place.
+
+[[section-libraries]]
+== No-boilerplate Jakarta EE applications
+
+[.cards.cards-2]
+* link:jpa[Data Access with JPA] +
+Composable, type-safe Criteria queries, without DAO boilerplate.
+* link:lazy-data-model[PrimeFaces Lazy Data Model] +
+A JPA entity becomes a lazy-loaded PrimeFaces table in a few lines of code.
+* link:faces[Jakarta Faces Configuration] +
+Development mode, minified assets and Facelets settings, set up for you.
+* link:testing[Integration Testing] +
+Tests against real servers, with no deployment code and no configuration.
+
+[[section-build]]
+== No-boilerplate builds
+
+[.cards]
+* link:base-pom[Base POM] +
+Your pom.xml shrinks to a few lines: its name, its parent and its dependencies.
+* link:depchains[Dependency Chains] +
+A long list of test dependencies becomes one.

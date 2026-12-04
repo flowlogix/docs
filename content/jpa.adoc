@@ -1,0 +1,221 @@
+:jbake-title: Data Access with JPA
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Composable, type-safe Criteria queries, and Data Access Objects built by delegation, without DAO boilerplate.
+:jbake-keywords: docs jee jakarta-ee jpa dao jpafinder criteria query native query cdi lombok
+
+:toc:
+:sectanchors:
+:demo: https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao
+:src: ../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao
+
+There are many ways to implement the Data Access Object pattern in Java.
+Most of them require you to implement an interface, rely on bytecode generation, or inherit from a base class.
+Flow Logix takes a different approach: `JPAFinder` provides the queries, and your DAO delegates to it.
+How much "magic" you use is up to you.
+
+[.source-link]
+All the examples on this page are from the link:{demo}[demo sources on GitHub^].
+
+[[section-jpafinder]]
+== Create a DAO
+
+The recommended approach is Lombok's `@Delegate` annotation.
+It needs the least code and the least magic, with almost no boilerplate.
+You can also write forwarding methods by hand, or delegate to `JPAFinder` from an interface with dynamic proxies or another bytecode generator.
+
+`DaoHelper` is created with a fluent builder, which needs an `EntityManager` `Supplier` and the entity `Class`:
+
+[source,java]
+.A simple DAO
+----
+include::{src}/ExampleDAO.java[tags=simpleExampleDAO,indent=0]
+----
+
+[[section-jpafinder-supplier]]
+=== Why a `Supplier` instead of an `EntityManager`?
+
+The `EntityManager` is not yet initialized when the DAO object is created.
+A `Supplier` delays initializing `DaoHelper` until the `EntityManager` is actually needed at run time.
+
+[[section-jpafinder-inject]]
+=== Inject `JPAFinder`
+
+`JPAFinder` can also be injected with `@Inject`, and finds the `EntityManager` through CDI.
+It is serializable, so it can be used inside `@ViewScoped` beans, for example.
+
+[source,java]
+.An injected DAO
+----
+include::{src}/InjectedDAO.java[tags=injectedExampleDAO,indent=0]
+----
+
+[[section-jpafinder-non-default]]
+=== Use a non-default `EntityManager`
+
+If the default CDI producer for the `EntityManager` isn't the right one,
+use `@EntityManagerSelector` to specify qualifiers for another producer.
+First, declare a qualifier:
+
+[source,java]
+.A qualifier annotation
+----
+include::{src}/NonDefault.java[tags=nonDefault,indent=0]
+----
+
+Then produce the `EntityManager` with that qualifier:
+
+[source,java]
+.A non-default `EntityManager` producer
+----
+include::{src}/EntityManagerProducer.java[tags=nonDefaultEntityProducer,indent=0]
+----
+
+NOTE: Remove the `@NonDefault` annotation to use it as the default producer.
+If there is only one persistence unit, `unitName` can also be omitted.
+
+Now you can inject the `EntityManager` and DAOs that use it:
+
+[source,java]
+.Inject a non-default `EntityManager`
+----
+include::{src}/InjectedEntityManager.java[tags=injectedEntityManager]
+----
+
+[source,java]
+.An injected DAO with a non-default `EntityManager`
+----
+include::{src}/InjectedNonDefaultDAO.java[tags=injectedNonDefaultExampleDAO,indent=0]
+----
+
+If `@RequestScoped` is not available, a stateless EJB producer works well,
+and may perform better thanks to EJB bean pooling:
+
+[source,java]
+.A stateless EJB `EntityManager` producer
+----
+include::{src}/StatelessEntityManagerProducer.java[tags=statelessEntityProducer,indent=0]
+----
+
+[[section-jpafinder-find]]
+=== Where is `find()`?
+
+`find()` and its related methods are already part of the `EntityManager`, so `JPAFinder` doesn't repeat them.
+The example below forwards the `EntityManager` methods, so they are available directly on the DAO.
+For more `find()`-style functionality, Jakarta Data or link:https://deltaspike.apache.org[Apache DeltaSpike^]
+are a good addition to your architecture.
+
+[source,java]
+.A DAO that also forwards `EntityManager` methods
+----
+include::{src}/ExampleDelegateDAO.java[tags=delegateDAO]
+----
+
+[[section-jpafinder-inherit]]
+=== Inherit from `InheritableDaoHelper`
+
+If none of the approaches above work for you, your DAO can inherit from `InheritableDaoHelper`.
+This isn't recommended. Initialize the protected `jpaFinder` field in a `@PostConstruct` method,
+not in the constructor, because the `EntityManager` is not available yet when the object is created.
+
+[source,java]
+.An inherited DAO
+----
+include::{src}/InheritedDAO.java[tags=inheritedDAO]
+----
+
+[[section-query-enhancement]]
+== Enhance queries
+
+`findAll()`, `findRange()` and `count()` take an optional `QueryEnhancement`, which adds JPA clauses and hints to the query.
+`QueryEnhancement` extends `BiConsumer` and has several `accept` convenience methods that can be passed as method references,
+so enhancements can be composed together.
+
+[source,java]
+.Enhanced queries with hints
+----
+include::{src}/UserDAO.java[tags=daoParameters,indent=0]
+----
+
+[source,java]
+.A composable query with its own parameters
+----
+include::{src}/UserDAO.java[tags=daoExtractedParameters,indent=0]
+----
+
+[.source-link]
+See the complete link:{demo}/UserDAO.java[UserDAO.java^].
+
+[[section-composable-filters]]
+== Compose filters
+
+Calling `where()` in more than one `QueryEnhancement` replaces the earlier restriction, so only the last filter applies.
+Filters created with `QueryEnhancement.filter()` are combined with `AND` instead.
+Independent filters can be composed with `andThen()`, in any order, and passed to `findAll()`, `findRange()` and `count()`.
+`JPALazyDataModel` applies its filters the same way.
+
+[source,java]
+.Composable filters
+----
+include::{src}/UserDAO.java[tags=daoComposableFilters,indent=0]
+----
+
+[[section-restrict]]
+=== Add restrictions to an existing query
+
+`QueryEnhancement.filter()` creates a reusable filter that can be shared between find and count queries and composed with `andThen()`.
+`CriteriaExtensions.restrict(query, restriction)` is the operation underneath it:
+it adds a restriction, in place, to a `CriteriaQuery` you already have, with or without a finder.
+With Lombok's `@ExtensionMethod(CriteriaExtensions.class)` on the class, it is called as if `CriteriaQuery` declared it,
+as an additive alternative to `where()`.
+
+[source,java]
+.Additive restrictions
+----
+include::{src}/UserDAO.java[tags=daoRestrict,indent=0]
+----
+
+[[section-criteria-function]]
+== Build criteria queries from a function
+
+`createQuery(criteria)` creates a query that selects the entity, and passes the `CriteriaQuery` and its `Root`
+to a function that adds restrictions and ordering.
+The function is a plain `BiConsumer`, usually written in place as a lambda.
+To share one function between find and count queries, use a `QueryEnhancement` as shown above.
+
+[source,java]
+.A criteria query from a function
+----
+include::{src}/UserDAO.java[tags=daoCreateQuery,indent=0]
+----
+
+[[section-criteria-extensions]]
+=== Criteria API extension methods
+
+`CriteriaExtensions` has the same operations as static methods that don't need a finder.
+`createQuery(builder, entityClass, criteria)` implements the
+link:https://github.com/jakartaee/persistence/discussions/1241[API proposed for Jakarta Persistence^],
+`CriteriaBuilder.createQuery(Class, BiConsumer)`, and `executeIn(query, entityManager)` creates the `TypedQuery`.
+With Lombok's `@ExtensionMethod(CriteriaExtensions.class)` on the class, they are called as if `CriteriaBuilder` and `CriteriaQuery` declared them.
+
+[source,java]
+.Extension methods
+----
+include::{src}/UserDAO.java[tags=daoExecuteIn,indent=0]
+----
+
+[.source-link]
+See the complete link:{demo}/UserDAO.java[UserDAO.java^].
+
+[[section-nativequery]]
+== Type-safe native queries
+
+`JPANativeQuery` has a convenience method, `createNativeQuery()`, that returns a `TypedNativeQuery`.
+It is a thin wrapper over JPA's `Query`, but its `getResult*()` methods return typed results through generics,
+so there is no casting and the results are easier and safer to use.
+
+[source,java]
+.A native query
+----
+include::{src}/UserDAO.java[tags=nativeQuery,indent=0]
+----

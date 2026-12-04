@@ -1,0 +1,232 @@
+:jbake-title: Why Flow Logix
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Flow Logix removes boilerplate from the whole Jakarta EE developer journey, as no other toolkit does: the build, the dependencies, the tests, the development loop and the application code.
+:jbake-keywords: flowlogix why no boilerplate architecture jakarta ee maven parent pom dependency chains dev mode ai tokens
+
+:toc:
+:sectanchors:
+
+Most teams still accept boilerplate as the cost of building Java applications.
+Every project carries thousands of lines of build configuration, dependency lists, test setup, server scripts,
+and plumbing between the user interface and the data.
+Every one of those lines has to be maintained, secured and upgraded,
+and now read by AI coding agents that charge for every token.
+
+Flow Logix doesn't accept that. Removing boilerplate is our number one motto,
+and we apply it to the whole developer journey, from an empty directory to a running, tested application.
+
+[[section-different]]
+== What makes Flow Logix different
+
+[[section-whole-journey]]
+=== The whole journey, not one layer
+
+Plenty of projects solve one of these problems: a parent POM, a BOM, a component library, a deployment plugin or a project generator.
+Flow Logix is unique in the industry in covering all of them, as one coherent open source toolkit whose pieces are designed to work together.
+The project starter, the build foundation, curated dependencies, test setup, component libraries and a fast development loop
+come ready to use, instead of being assembled by hand in every project.
+
+[[section-thousands-of-lines]]
+=== Thousands of lines of boilerplate, gone
+
+An enterprise Maven build typically carries thousands of lines of plugin configuration, versions and profiles,
+copied from project to project and updated by hand.
+With a Flow Logix link:base-pom[parent POM], your `pom.xml` contains the project's name, its parent and its dependencies. That is all.
+Builds are warning-free on Maven 4 and reproducible, with nothing to configure.
+link:testing[Integration tests] against a real server need no `@Deployment` method, no server code and no configuration,
+and a link:lazy-data-model[PrimeFaces table backed by JPA] takes a few lines of code.
+
+[[section-maintenance]]
+=== Lower maintenance costs
+
+Every line of boilerplate is a line someone has to maintain.
+When the build, test and CRUD plumbing lives in shared, well-tested libraries instead of your code,
+upgrades arrive by changing one version: the parent POMs are updated about every week with current plugins, dependencies and servers.
+Less code is also less to secure, with fewer places for vulnerabilities to hide and fewer things to patch.
+
+[[section-ai-tokens]]
+=== Fewer AI tokens, better AI results
+
+AI coding agents pay for every line they read and write.
+Boilerplate fills the context window, increases your token bill and gives the agent more places to make mistakes.
+With the plumbing in libraries, agents read less, generate less and focus on your business logic,
+so you spend less per change and get better results.
+The link:skills[Agent Skills] teach Claude Code and other agents to use these tools directly,
+so the boilerplate is never generated in the first place.
+
+[[section-dev-loop]]
+=== A modern development loop on classic application servers
+
+Jakarta EE on a traditional application server has long had a slower edit-and-run cycle than newer frameworks.
+Flow Logix closes that gap: <<section-dev-mode,`server:dev`>> deploys to Payara or GlassFish,
+then recompiles, redeploys and reloads the browser as you change the code.
+You keep the standards, the application server and its operational strengths, without the slow feedback loop.
+
+[[section-standard]]
+=== Standard Java, not a framework
+
+Nothing here locks you in. Flow Logix builds on standard Java, Jakarta EE and Maven,
+doesn't make you inherit from base classes, and lets you override any setting.
+The generated projects are plain Maven projects that any Java developer recognizes.
+
+[[section-maintainers]]
+=== Built by the people who maintain the stack
+
+Flow Logix builds and maintains the open source tools it supports.
+Flow Logix founder Lenny Primak chairs the Apache Shiro project,
+and contributes to Jakarta EE, Jersey, Weld, Grizzly and Arquillian, the projects these tools are built on.
+
+include::../snippets/support.adoc[]
+
+[[section-layers]]
+== How it fits together
+
+// Layer diagram: the "Start a project" box sits on the left, the layers stack on the right.
+// Each layer is a titled block: its list becomes the row of chips, and its paragraph the description.
+[.layers]
+====
+[.layers-start]
+.Start a project
+--
+* link:starter[Project Starter]
+* link:jstarter-cli[JStarter CLI]
+* link:skills[Agent Skills]
+
+Generates a project with the layers on the right already wired in.
+--
+
+[.layers-stack]
+****
+[.layer.layer-app]
+.Your application
+--
+Business logic, pages and entities. The part only you can write.
+--
+
+[.layer]
+.Libraries and development loop
+--
+* link:components[flowlogix-jee]
+* link:lazy-data-model[flowlogix-datamodel]
+* <<section-dev-mode,server:dev>>
+
+Less code for data access, Faces setup and tests, and a fast edit-and-reload cycle on Payara and GlassFish.
+--
+
+[.layer]
+.Curated dependencies
+--
+* link:depchains[unit-test]
+* link:depchains[integration-test]
+* link:depchains[shiro-jakarta]
+
+One dependency per task, with versions that are known to work together.
+--
+
+[.layer]
+.Build foundation
+--
+* link:base-pom[base-pom]
+* link:base-pom[infra-pom]
+* link:base-pom[payara-pom]
+* link:base-pom[glassfish-pom]
+* link:base-pom[quarkus-pom]
+
+Compiler, tests, coverage, code style, application servers and releases, inherited from a parent POM.
+--
+****
+====
+
+[[section-foundation]]
+=== Build foundation: parent POMs
+
+Your project inherits its build configuration from a link:base-pom[parent POM].
+Its own `pom.xml` contains its name, its parent and its dependencies, and little else.
+The parent POMs build on each other, and you choose how much you want:
+
+* `base-pom` is a minimal starting point for any Java project.
+* `infra-pom` adds an opinionated setup for unit and integration tests, code coverage, Checkstyle, dependency management and releases.
+* `payara-pom` and `glassfish-pom` add a managed application server for integration tests and <<section-dev-mode,development mode>>.
+* `quarkus-pom` configures a Quarkus application instead.
+
+Every setting can be overridden in your own POM.
+
+[[section-dependencies]]
+=== Curated dependencies: dependency chains
+
+A link:depchains[dependency chain] turns a long list of dependencies into one.
+Add `integration-test`, for example, and you get Arquillian, Testcontainers, Selenium, JUnit, AssertJ and Mockito,
+in versions that work together, without tracking each one yourself.
+
+[[section-productivity]]
+=== Libraries and the development loop
+
+The link:components[Jakarta EE Components] are the building blocks every Jakarta EE application ends up writing by hand, ready to use:
+
+* link:jpa[Data access with JPA]: Data Access Objects built by delegation, and queries composed from small, reusable pieces.
+* link:lazy-data-model[PrimeFaces Lazy Data Model]: DataTables backed by JPA, injectable with CDI, and safe in clustered sessions.
+`flowlogix-datamodel` builds on `flowlogix-jee`.
+* link:faces[Jakarta Faces configuration]: development mode, minified assets and Facelets settings, configured for you.
+* link:testing[Integration testing]: tests against real servers, with no deployment code to write.
+
+[[section-dev-mode]]
+==== Development mode
+
+With `payara-pom` or `glassfish-pom`, one command gives you a fast edit-and-reload cycle:
+
+[source,shell]
+----
+./mvnw package server:dev
+----
+
+It deploys your application to Payara or GlassFish and opens it in your browser.
+It then watches `src/main` for changes, recompiles and redeploys when needed, and reloads the page.
+The `server:dev` goal comes from the `container-deploy-plugin`, which the server parent POMs configure for you.
+
+For Quarkus projects, use Quarkus' own `./mvnw quarkus:dev` instead.
+
+[[section-start]]
+== Starting points
+
+The link:starter[Project Starter], the link:jstarter-cli[JStarter CLI] and the link:skills[Agent Skills]
+all create the same project: its `pom.xml` inherits the parent POM you choose, includes the dependency chains,
+and comes with tests and the integrations you select, ready to build with the included Maven wrapper.
+The result is a standard project, suitable for any application, not only ones that use Flow Logix libraries.
+
+[[section-adopt]]
+== Adopt one piece at a time
+
+Each layer works without the others.
+The libraries work with any Maven build, and the parent POMs and dependency chains work for projects that use none of the libraries.
+
+[cols="3,2"]
+|===
+| If you want... | Start with
+
+| A new project that is ready to build and run
+| link:starter[Project Starter] or link:jstarter-cli[JStarter CLI]
+
+| A much smaller `pom.xml`
+| link:base-pom[Base POM]
+
+| Test dependencies without hunting for compatible versions
+| link:depchains[Dependency Chains]
+
+| A fast edit-and-reload cycle on Payara or GlassFish
+| `payara-pom` or `glassfish-pom`, and <<section-dev-mode,`server:dev`>>
+
+| Less Data Access Object code
+| link:jpa[Data Access with JPA]
+
+| PrimeFaces DataTables backed by JPA
+| link:lazy-data-model[PrimeFaces Lazy Data Model]
+
+| Your coding agent to set all of this up
+| link:skills[Agent Skills]
+|===
+
+[[section-further-reading]]
+== Further reading
+
+* link:https://foojay.io/today/why-jakartaee-2027/[Why Use Jakarta EE in 2027: The Technical Case^], on foojay.io

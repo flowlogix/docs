@@ -1,9 +1,11 @@
-:jbake-title: Java and Jakarta EE Project Starter
+:jbake-title: Project Starter
 :jbake-type: page_toc
 :jbake-status: published
+:jbake-description: Generate a ready-to-build Jakarta EE or Quarkus project in under a minute, with the Maven wrapper, unit and integration tests, coverage, checkstyle and Dependabot already set up.
 :jbake-keywords: flowlogix starter project generator jakarta ee
 
 :toc:
+:sectanchors:
 
 [[section-introduction]]
 == A standards-based project, ready to build on

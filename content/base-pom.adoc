@@ -1,86 +1,115 @@
-:jbake-title: Flow Logix Maven Parent POM
+:jbake-title: Maven Base POM
 :jbake-type: page_toc
 :jbake-status: published
+:jbake-description: Your pom.xml shrinks to a few lines. Parent POMs carry the compiler, testing, code coverage, checkstyle and release configuration for you. Supports Maven 4 and 3.
 :jbake-keywords: docs jee jakarta-ee jakartaee java-ee apache maven parent pom
 
 :toc:
+:sectanchors:
 
-[[section-introduction]]
-== Introduction to Flow Logix Maven Parent POM
-Dramatically simplifies Maven build configuration by using the parent POM. +
-Supports Maven 4 and 3.
+The base POMs provide a consistent foundation for Java projects:
+common configuration, dependencies and best practices that your project inherits instead of repeating.
+They are general-purpose, and not specific to Flow Logix.
+Override any section, such as the project's name, developers or `scm`, to make it your own.
+
+Settings are properties rather than plugin configuration, so your POM stays free of boilerplate:
+it contains the project's name, its parent and its dependencies.
 
 [[section-overview]]
-== Project Overview
+== Choose a parent POM
 
-The `base-pom` project is a Maven project that provides a collection of parent POMs designed to streamline the development and build process for Java-based applications. It establishes a consistent foundation by defining common configurations, dependencies, and best practices that can be inherited by other projects.
+[cols="2,5"]
+|===
+| Parent POM | Use it for
 
-The project is organized into the following modules:
-- `base-pom`: Minimal parent POM that can be used for any project. It is a good starting point for new projects. Produces no warnings with Maven 4.
-- `infra-pom`: An opinionated infrastructure POM that includes configurations for testing, code coverage, and dependency management.
-- `payara-pom`: A pre-configured environment for running integration tests with Payara Server.
-- `glassfish-pom`: A pre-configured environment for running integration tests with GlassFish Server.
-- `server-common`: Common base POM for Payara and GlassFish Servers.
-- `quarkus-pom`: A pre-configured environment for building and running Quarkus applications.
-- `checkstyle`: Provides Checkstyle configurations to enforce a consistent code style.
-- `scripts`: Helper scripts for setting up repositories and JaCoCo code coverage (not a Maven module).
+| `base-pom`
+| Any project. A minimal parent POM that produces no warnings with Maven 4. If you're not sure which one to use, start here.
+
+| `infra-pom`
+| Projects that want an opinionated setup, with many features and preconfigured defaults for testing, code coverage, dependency management and releases.
+
+| `payara-pom`, `glassfish-pom`
+| Jakarta EE applications that run on Payara or GlassFish Server, including their integration tests.
+
+| `quarkus-pom`
+| Quarkus applications.
+|===
+
+The project also has these supporting modules:
+
+* `server-common`: the common base POM for Payara and GlassFish Server.
+* `checkstyle`: Checkstyle configuration that enforces a consistent code style.
+* `scripts`: helper scripts that set up repositories and JaCoCo code coverage. This is not a Maven module.
 
 [[section-modules]]
-== Modules
+== What each POM provides
 
 === `infra-pom`
 
-The `infra-pom` module is an opinionated infrastructure POM that provides a robust foundation for building and testing Java applications. It includes the following features:
+An opinionated infrastructure POM that provides a solid foundation for building and testing Java applications:
 
-- *Testing*: Configures Surefire and Failsafe plugins for unit and integration testing, with support for parallel test execution.
-- *Code Coverage*: Integrates with JaCoCo to measure and report code coverage.
-- *Dependency Management*: Manages common dependencies, such as Jakarta EE, Lombok, and Mockito.
-- *Release Management*: Simplifies the release process with pre-configured profiles for deploying to various repositories.
+* *Testing*: configures the Surefire and Failsafe plugins for unit and integration tests, with support for running tests in parallel.
+* *Code coverage*: measures and reports code coverage with JaCoCo.
+* *Dependency management*: manages common dependencies, such as Jakarta EE, Lombok and Mockito.
+* *Release management*: simplifies releases, with preconfigured profiles for deploying to various repositories.
 
 === `payara-pom` and `glassfish-pom`
 
-The `payara-pom` and `glassfish-pom` modules provides a pre-configured environment for running integration tests with Payara or GlassFish Server. It offers several profiles to support different testing scenarios:
+A preconfigured environment for running integration tests with Payara or GlassFish Server.
+Choose how the server runs with a profile:
 
-- `server-local`: For running tests against a local Payara or GlassFish Server instance.
-- `server-remote`: For running tests against a remote Payara or GlassFish Server instance.
-- `server-docker`: For running tests in a Docker container.
+* `server-local`: test against a local server.
+* `server-remote`: test against a remote server.
+* `server-docker`: test in a Docker container.
+
+They also provide development mode, through the `container-deploy-plugin`.
+`./mvnw package server:dev` deploys your application, opens it in the browser,
+and redeploys it with live reload as you change the code.
+See link:why-flowlogix#section-dev-mode[Development mode].
 
 === `quarkus-pom`
 
-The `quarkus-pom` module builds on `infra-pom` and configures a project for Quarkus:
+Builds on `infra-pom` and configures a project for Quarkus:
 
-- *Quarkus Maven Plugin*: Registered as an extension, so projects can use `quarkus` packaging and goals such as `quarkus:dev`.
-- *Jakarta EE*: Adds the Jakarta EE Web API and imports the Jakarta EE BOM.
-- *Native Image*: The `native` profile, activated with `-Dnative`, builds a native executable.
+* *Quarkus Maven Plugin*: registered as an extension, so projects can use `quarkus` packaging and goals such as `quarkus:dev`.
+* *Jakarta EE*: adds the Jakarta EE Web API and imports the Jakarta EE BOM.
+* *Native image*: the `native` profile, activated with `-Dnative`, builds a native executable.
 
 [source,shell]
 .Run in development mode with live reload
 ----
 ./mvnw quarkus:dev
 ----
+
 [source,shell]
 .Build a native executable
 ----
 ./mvnw package -Dnative
 ----
 
-The `server-*` profiles above do not apply to Quarkus. Versions of Quarkus extensions come from a BOM that your project imports, such as `com.flowlogix:flowlogix-quarkus-bom` or `io.quarkus.platform:quarkus-bom`.
+The `server-*` profiles above don't apply to Quarkus.
+Versions of Quarkus extensions come from a BOM that your project imports, such as `com.flowlogix:flowlogix-quarkus-bom` or `io.quarkus.platform:quarkus-bom`.
 
 === `checkstyle`
 
-This module contains the Checkstyle dependencies and configuration files. The module is used automatically by the `infra-pom` module to enforce a consistent code style across your project.
+The Checkstyle dependencies and configuration files. `infra-pom` uses this module automatically to enforce a consistent code style across your project.
 
-== CI/CD
+[[section-ci]]
+== Continuous integration
 
-The project provides GitHub Actions for other projects. The workflows are defined in the `.github/workflows` directory and include the following:
+[[section-github-actions]]
+=== GitHub Actions for Dependabot
 
-- `dependabot-automerge-self.yml`: This workflow automatically approves and merges pull requests created by Dependabot.
-- `dependabot-automerge.yml`: This reusable workflow performs the actual auto-merge process. This workflow can be reused by other projects in other organizations. It includes steps to:
-- Approve the pull request.
-- Wait for external checks (e.g., Jenkins, Snyk) to complete.
-- Merge the pull request if all checks pass.
+The project provides GitHub Actions workflows, in its `.github/workflows` directory, that other projects can use:
 
-=== Setting up a repository for Dependabot auto-merge and Jenkins
+* `dependabot-automerge-self.yml` automatically approves and merges pull requests created by Dependabot.
+* `dependabot-automerge.yml` is the reusable workflow that does the actual auto-merge, and can be used by projects in other organizations. It:
+** approves the pull request,
+** waits for external checks, such as Jenkins or Snyk, to complete,
+** and merges the pull request if all the checks pass.
+
+[[section-repository-setup]]
+=== Set up a repository for Dependabot auto-merge and Jenkins
 The link:https://github.com/flowlogix/base-pom/tree/main/scripts[scripts] directory contains helper scripts to set up a GitHub repository for the Dependabot auto-merge workflow and Jenkins builds. The scripts require `jq`, and `setup-repository.sh` also requires Python 3 with link:https://pypi.org/project/PyNaCl/[PyNaCl] (`pip3 install pynacl`).
 Both scripts prompt for input, so download them first rather than piping them into `bash`.
 
@@ -109,7 +138,8 @@ curl -sSLO https://raw.githubusercontent.com/flowlogix/base-pom/main/scripts/set
 bash -p setup-repository.sh gh_user/my_repo
 ----
 
-=== Configuring JaCoCo code coverage
+[[_configuring_jacoco_code_coverage]]
+=== Configure JaCoCo code coverage
 The JaCoCo code coverage is configured to merge both unit tests and integration tests into a single report to get a complete picture of the full code coverage. This includes integration tests done in Application Servers.
 
 [source,xml]
@@ -160,7 +190,10 @@ mvn -N -Pcoverage initialize jacoco:dump jacoco:merge jacoco:report -DjacocoPort
 ----
 
 [[section-variables]]
-== `infra-pom` Variables
+== Properties reference
+
+[[section-variables-infra]]
+=== `infra-pom`
 
 The `infra-pom` module defines the following properties. Where a plugin has its own standard property, it is listed in parentheses, and either name can be used in your POM or with `-D`.
 
@@ -336,9 +369,10 @@ The `infra-pom` module defines the following properties. Where a plugin has its 
 | The version of Mockito to use.
 |===
 
-== `payara-pom` and `glassfish-pom` Variables
+[[section-variables-server]]
+=== `payara-pom` and `glassfish-pom`
 
-The `payara-pom` and `glassfish-pom` module define the following properties:
+The `payara-pom` and `glassfish-pom` modules define the following properties:
 
 |===
 | Variable | Description
@@ -386,34 +420,59 @@ The `payara-pom` and `glassfish-pom` module define the following properties:
 | Whether to skip Testcontainers.
 |===
 
+[[section-further-reading]]
+== Further reading
+
+* link:https://foojay.io/today/no-boilerplate-maven-4-builds/[No-Boilerplate, Warning-Free and Reproducible Builds on Maven 4^], on foojay.io
+* link:https://foojay.io/today/jakarta-ee-11-umbrella-jar/[Jakarta EE 11 No Longer Has an Umbrella JAR^], on foojay.io
+
 [[section-questions]]
-== Frequently Asked Questions
-Q: Is this just for Flow Logix, or can I use it for my own projects? +
-A: This is a general-purpose parent POM that can be used for any project. It is not specific to Flow Logix. You can override the default settings to suit your project's name, developers, scm or any other section necessary to customize it for your own project.
+== Frequently asked questions
 
-Q: How is this different from basepom.org or other base POM projects? +
-A: This POM is designed to be minimal and flexible, with a focus on aggressively reducing the size of your project's POM. It does not include unnecessary dependencies or plugins, and it is designed to work with Maven 4. It also includes features that are not available in other base POM projects, such as support for Payara Platform and Testcontainers.
+[qanda]
+Is this just for Flow Logix, or can I use it for my own projects?::
+This is a general-purpose parent POM that can be used for any project.
+You can override the default settings, such as the project's name, developers, `scm` or any other section, to customize it for your own project.
 
-Q: Which one do I choose? `base`, `infra`, `payara`, `glassfish` or `quarkus`? +
-A: The `base` POM is minimal and can be used for any project. The `infra` POM is opinionated with many features and preconfigured defaults. The `payara` and `glassfish` POMs are for Jakarta EE projects that run on those servers, and the `quarkus` POM is for Quarkus applications. If you are not sure which one to use, start with the `base` POM.
+How is this different from basepom.org or other base POM projects?::
+This POM is designed to be minimal and flexible, with a focus on aggressively reducing the size of your project's POM.
+It doesn't include unnecessary dependencies or plugins, and it is designed to work with Maven 4.
+It also includes features that other base POM projects don't have, such as support for Payara Platform and Testcontainers.
 
-Q: I already have a parent POM, can I use this one? +
-A: Yes, you can use this POM as a parent POM for your project's parent POM. Then, you can remove all the dependencies and plugins that you do not need. This POM is designed to be flexible and can be used as a starting point for your own parent POM.
+I already have a parent POM. Can I use this one?::
+Yes. Use this POM as the parent of your project's parent POM, then remove the dependencies and plugins you no longer need.
 
-Q: How often is this updated? +
-A: This POM is updated regularly to keep up with the latest versions of the dependencies and plugins. On averaage, it is updated weekly.
+How often is it updated?::
+Regularly, to keep up with the latest versions of dependencies and plugins. On average, it is updated weekly.
 
-Q: Why are reporting plugins not included? +
-A: Reporting plugins are not included in the parent POM because they are not needed for every project. Reporting can be done more easily in the CI environments. You can add them to your project's POM if you need them. The `infra` POM includes some reporting plugins, but they are not mandatory.
+Why are reporting plugins not included?::
+Not every project needs them, and reporting is easier to do in CI environments.
+You can add them to your project's POM if you need them.
+The `infra` POM includes some reporting plugins, but they are not mandatory.
 
-Q: Why not use a BOM instead of defining `<dependencyManagement>` in the parent POM? +
-A: It is difficult and error-prone to include multiple BOMs from different projects, especially in maven 4. Maven 4 will generate warnings for conflicting BOMs. First principle of this project is to aggressively minimize the size of your project's POM. The `<dependencyManagement>` section in the parent POM is designed to be minimal and only includes the most common and error-prone dependencies. You can add additional BOMs to your project if you need them.
+Why not use a BOM instead of defining `<dependencyManagement>` in the parent POM?::
+Including several BOMs from different projects is difficult and error-prone, especially with Maven 4, which warns about conflicting BOMs.
+The first principle of this project is to aggressively minimize the size of your project's POM,
+so its `<dependencyManagement>` section is minimal, and only covers the most common and error-prone dependencies.
+You can add other BOMs to your project if you need them.
 
-Q: Why is jacoco-maven-plugin configured differently than "normal"? +
-A: Jacoco is configured to merge both unit tests and integration tests into a single report to get a complete picture of the full code coverage. This includes integration tests done in Application Servers.
+Why is jacoco-maven-plugin configured differently than usual?::
+JaCoCo is configured to merge unit tests and integration tests into a single report, for a complete picture of code coverage,
+including integration tests that run in application servers.
 
-Q: Why is the build-helper-maven-plugin defined? +
-A: It is defined to add the `src/demo` directory to the source directories. Code in this directory can be used in documentation or as Javadoc snippets. The code is built and tested as part of the project build, but it is not included in the final artifact. This allows you to include example code in your project without affecting the final artifact size or dependencies.
+Why is build-helper-maven-plugin defined?::
+It adds the `src/demo` directory to the source directories.
+Code in this directory can be used in documentation or as Javadoc snippets.
+It is built and tested with the project, but isn't included in the final artifact,
+so example code doesn't affect the artifact's size or dependencies.
 
-Q: What does the `skinny-war` profile do? +
-A: Activated with `-Dskinny.war`, it builds the WAR without the JARs in `WEB-INF/lib`. The dependencies can then be deployed once to the application server's library directory, so the WAR becomes very small and redeploys quickly during development. Which libraries a server can share is vendor-specific and not guaranteed by the Jakarta EE specification, so this is intended for development rather than production. It is equivalent to `-Dmaven.war.packagingExcludes=WEB-INF/lib/*.jar`. For WARs packaged inside an EAR, use `ear.skinnyWars` instead.
+What does the `skinny-war` profile do?::
+Activated with `-Dskinny.war`, it builds the WAR without the JARs in `WEB-INF/lib`.
+The dependencies can then be deployed once to the application server's library directory,
+so the WAR becomes very small and redeploys quickly during development.
+Which libraries a server can share is vendor-specific and not guaranteed by the Jakarta EE specification,
+so this is intended for development rather than production.
+It is equivalent to `-Dmaven.war.packagingExcludes=WEB-INF/lib/*.jar`.
+For WARs packaged inside an EAR, use `ear.skinnyWars` instead.
+
+include::../snippets/support.adoc[]

@@ -1,0 +1,75 @@
+:jbake-title: Utilities
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Small helpers for converting strings to types, moving between javax and jakarta names, testing serialization and reading streams.
+:jbake-keywords: docs typeconverter jakartify javax jakarta serialization stream utilities
+
+:toc:
+:sectanchors:
+:src: ../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo
+
+[[section-type-converter]]
+== Convert strings to any type
+
+By convention, most classes that can be constructed from a `String` have a `valueOf(String)` method.
+`TypeConverter` uses it to convert a `String` to any type you specify, which greatly reduces the code you need.
+
+[source,java]
+.Convert a `String` to any class. Throws an exception if it fails
+----
+include::{src}/util/TypeConverterDemo.java[tags=typeConvert,indent=0]
+----
+
+[source,java]
+.Convert, and check that the result matches the input, without throwing exceptions
+----
+include::{src}/util/TypeConverterDemo.java[tags=checkTypeConvert,indent=0]
+----
+
+To keep it simple, `TypeConverter` does _not_ support custom converters.
+If you need them, other libraries handle custom converters well, including Jakarta Faces converters.
+
+[[section-jakartify]]
+== Translate `javax` names to `jakarta`
+
+`jakartify()` converts strings from the `javax` namespace to `jakarta`, depending on the environment it runs in:
+
+[source,java]
+.Servlet example
+----
+include::{src}/ui/JakartifyDemo.java[tags=jakartifyServlet,indent=0]
+----
+
+[source,java]
+.Jakarta Faces example
+----
+include::{src}/ui/JakartifyDemo.java[tags=jakartifyError,indent=0]
+----
+
+The environment is detected at run time, not at compile time.
+It works for class names, and also for error messages and any other strings.
+
+This is especially useful when the Maven Shade plugin produces both `javax` and `jakarta` JARs from the same source code:
+the correct strings are produced without extra Shade configuration or complex regular expressions.
+
+[[section-serialization]]
+== Test serialization
+
+`serializeAndDeserialize()` checks whether an object can really be serialized.
+It returns the result of serializing and deserializing the input, so you can check the new object's state.
+
+[source,java]
+.Check a serialized object
+----
+include::{src}/util/SerializeDemo.java[tags=serialize,indent=0]
+----
+
+[[section-read-string]]
+== Read a stream into a `String`
+
+[source,java]
+----
+include::{src}/util/ReadStringDemo.java[tags=readStringFromStream,indent=0]
+----
+
+NOTE: `readString` doesn't close the input stream.

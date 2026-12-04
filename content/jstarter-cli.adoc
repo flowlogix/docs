@@ -1,9 +1,11 @@
-:jbake-title: JStarter: Java and Jakarta EE Starter CLI
+:jbake-title: JStarter CLI
 :jbake-type: page_toc
 :jbake-status: published
+:jbake-description: Create complete, testable Java and Jakarta EE projects from your terminal or scripts.
 :jbake-keywords: flowlogix starter cli project generator jakarta ee
 
 :toc:
+:sectanchors:
 
 [[section-introduction]]
 == Create a standards-based project from the command line
@@ -12,7 +14,7 @@ image::https://dl.flowlogix.com/releases/jstarter/icon.png[JStarter logo,128,128
 
 JStarter is a command-line tool that creates complete, testable Java and Jakarta EE
 projects. Its `jstarter` command generates the same simple, batteries-included project as the
-link:https://docs.flowlogix.com/starter[web starter^]. The generated application follows standard Java, Jakarta EE, and Maven
+link:starter[web starter^]. The generated application follows standard Java, Jakarta EE, and Maven
 conventions. It is suitable as a starting point for any application from any developer or company, not just projects using Flow Logix products.
 
 Use the CLI when you prefer a terminal workflow or want to create projects from

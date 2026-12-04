@@ -1,9 +1,11 @@
-:jbake-title: Flow Logix Agent Skills
+:jbake-title: Agent Skills
 :jbake-type: page_toc
 :jbake-status: published
+:jbake-description: Teach your AI coding agent to create projects and maintain their builds with Flow Logix tools, without generating boilerplate in the first place.
 :jbake-keywords: flowlogix agent skills ai coding
 
 :toc:
+:sectanchors:
 
 [[section-introduction]]
 == Give your coding agent project context
