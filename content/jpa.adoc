@@ -24,10 +24,25 @@ The recommended approach is Lombok's `@Delegate` annotation.
 It needs the least code and the least magic, with almost no boilerplate.
 You can also write forwarding methods by hand, or delegate to `JPAFinder` from an interface with dynamic proxies or another bytecode generator.
 
-`DaoHelper` is created with a fluent builder, which needs an `EntityManager` `Supplier` and the entity `Class`:
+[[section-jpafinder-inject]]
+=== Inject `JPAFinder`
+
+`JPAFinder` can be injected with `@Inject`, and finds the `EntityManager` through CDI.
+It is serializable, so it can be used inside `@ViewScoped` beans, for example.
 
 [source,java]
-.A simple DAO
+.A simple injected DAO
+----
+include::{src}/InjectedDAO.java[tags=injectedExampleDAO,indent=0]
+----
+
+[[section-jpafinder-daohelper]]
+=== Create a DAO without injection
+
+`DaoHelper` can be created with a fluent builder, which needs an `EntityManager` `Supplier` and the entity `Class`:
+
+[source,java]
+.A simple DAO without injection
 ----
 include::{src}/ExampleDAO.java[tags=simpleExampleDAO,indent=0]
 ----
@@ -37,18 +52,6 @@ include::{src}/ExampleDAO.java[tags=simpleExampleDAO,indent=0]
 
 The `EntityManager` is not yet initialized when the DAO object is created.
 A `Supplier` delays initializing `DaoHelper` until the `EntityManager` is actually needed at run time.
-
-[[section-jpafinder-inject]]
-=== Inject `JPAFinder`
-
-`JPAFinder` can also be injected with `@Inject`, and finds the `EntityManager` through CDI.
-It is serializable, so it can be used inside `@ViewScoped` beans, for example.
-
-[source,java]
-.An injected DAO
-----
-include::{src}/InjectedDAO.java[tags=injectedExampleDAO,indent=0]
-----
 
 [[section-jpafinder-non-default]]
 === Use a non-default `EntityManager`

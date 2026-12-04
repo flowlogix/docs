@@ -24,18 +24,6 @@ link:https://www.javadoc.io/doc/org.primefaces/primefaces/latest/org/primefaces/
 `JPALazyDataModel` predates it, and is easier to use and more compact.
 Its biggest advantage is that the model can be injected with CDI.
 
-[[section-install]]
-== Installation
-
-[source,xml]
-----
-include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
-        <groupId>com.flowlogix</groupId>
-        <artifactId>flowlogix-datamodel</artifactId>
-        <version><<LATEST>></version>
-include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
-----
-
 [[section-usage]]
 == Basic usage
 
@@ -65,8 +53,20 @@ You can configure it further in a `@PostConstruct` method, with `initialize()` a
 [.source-link]
 See the complete link:https://github.com/flowlogix/flowlogix/tree/main/jee-examples/src/main/java/com/flowlogix/examples/data/UserViewer.java[UserViewer.java^].
 
+[[section-install]]
+== Installation
+
+[source,xml]
+----
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesStart,indent=0]
+        <groupId>com.flowlogix</groupId>
+        <artifactId>flowlogix-datamodel</artifactId>
+        <version><<LATEST>></version>
+include::../modules/flowlogix/jee-examples/pom.xml[tags=dependenciesEnd,indent=0]
+----
+
 [[section-direct-creation]]
-=== Create the model without injection
+== Create the model without injection
 
 [source,java]
 .UserViewer.java
