@@ -23,7 +23,8 @@ PrimeFaces now provides its own
 link:https://www.javadoc.io/doc/org.primefaces/primefaces/latest/org/primefaces/model/JpaLazyDataModel.html[`JpaLazyDataModel`^].
 Flow Logix `JPALazyDataModel` predates it.
 Our model is simpler to use, more compact and, above all, can be injected with CDI.
-It is also unique in not requiring your entities to be serializable.
+It is unique in not requiring your entities to be serializable.
+For large datasets, it supports <<section-jpa-lazymodel-cursor-pagination,cursor pagination>>.
 
 [[section-usage]]
 == Basic usage
@@ -158,6 +159,61 @@ Here, only zip codes greater than the one in the filter are returned:
 include::{src}/FilteringDataModel.java[tags=filtering]
 ----
 
+[[section-jpa-lazymodel-cursor-pagination]]
+=== Cursor pagination
+
+With large datasets, cursor pagination performs better than offset pagination. It also works with infinite scroll.
+It requires Flow Logix DataModel 11.2 or newer.
+
+To use it, add `cursor(CursorPagination.create(List<Field>, ...))` to the model's initializer.
+The order of the fields matters:
+
+* The first field is the default cursor and the unique tiebreaker.
+When the user hasn't chosen a sort order, the data is sorted by this field, which cursor pagination requires.
+* When the user sorts by another field in the list, that field may be used as the cursor instead.
+* When the user sorts by a field that isn't in the list, the model falls back to offset pagination.
+
+Cursor pagination works best when the fields used for sorting are indexed in the database.
+
+[source,java]
+.UserViewer.java
+----
+@Named
+@ViewScoped
+public class UserViewer implements Serializable {
+include::{src}/CursorDataModel.java[tags=usage]
+----
+
+Here, cursor pagination is used when the data is unsorted, or sorted by `UserEntity.id`.
+
+NOTE: A high-priority application sort is not supported with cursor pagination, and is ignored when it is enabled,
+because the high-priority sort would have to be the same as the cursor field, and changing it would cause unexpected behavior.
+
+[[section-cursor-how]]
+==== How it works
+
+Offset pagination becomes slower as the offset grows.
+Cursor pagination instead remembers the position of the last row seen (the cursor) and uses it as additional criteria to fetch the next page,
+so the database can go straight to the next rows. This keeps response times fast, especially with large datasets.
+
+Each time a page of data arrives, its last cursor value is cached.
+Keep cursor values small, such as an integer, UUID or short string, so the cursor cache doesn't use too much memory.
+Cache eviction can be configured with the `evictCursor*` and `*CursorWindowSize` parameters.
+
+The cursor position is an ordering tuple: the value of the sort column on the last row of the page,
+plus the value of the first configured field on the same row.
+The first configured field must be stable and unique (such as `id` or `createdDate`),
+because it is appended to every cursor query's `ORDER BY` as an ascending tiebreaker, which makes the ordering total.
+The cursor predicate is then lexicographic:
+
+[source]
+----
+sort > value OR (sort = value AND tiebreaker > tiebreakerValue)
+----
+
+It is reversed for descending order, so rows whose sort value equals the value at the page boundary are never skipped or repeated,
+even when the sort column has duplicates that span a page boundary.
+
 [[section-optimizer]]
 === Batch fetching with optimizer hints
 
@@ -204,58 +260,3 @@ include::{src}/ConverterDataModel.java[tags=converter]
 
 [.source-link]
 All the examples in this section are in the link:{demo}[demo sources on GitHub^].
-
-[[section-jpa-lazymodel-cursor-pagination]]
-== Cursor pagination
-
-With large datasets, cursor pagination performs better than offset pagination. It also works with infinite scroll.
-It requires Flow Logix DataModel 11.2 or newer.
-
-To use it, add `cursor(CursorPagination.create(List<Field>, ...))` to the model's initializer.
-The order of the fields matters:
-
-* The first field is the default cursor and the unique tiebreaker.
-When the user hasn't chosen a sort order, the data is sorted by this field, which cursor pagination requires.
-* When the user sorts by another field in the list, that field may be used as the cursor instead.
-* When the user sorts by a field that isn't in the list, the model falls back to offset pagination.
-
-Cursor pagination works best when the fields used for sorting are indexed in the database.
-
-[source,java]
-.UserViewer.java
-----
-@Named
-@ViewScoped
-public class UserViewer implements Serializable {
-include::{src}/CursorDataModel.java[tags=usage]
-----
-
-Here, cursor pagination is used when the data is unsorted, or sorted by `UserEntity.id`.
-
-NOTE: A high-priority application sort is not supported with cursor pagination, and is ignored when it is enabled,
-because the high-priority sort would have to be the same as the cursor field, and changing it would cause unexpected behavior.
-
-[[section-cursor-how]]
-=== How it works
-
-Offset pagination becomes slower as the offset grows.
-Cursor pagination instead remembers the position of the last row seen (the cursor) and uses it as additional criteria to fetch the next page,
-so the database can go straight to the next rows. This keeps response times fast, especially with large datasets.
-
-Each time a page of data arrives, its last cursor value is cached.
-Keep cursor values small, such as an integer, UUID or short string, so the cursor cache doesn't use too much memory.
-Cache eviction can be configured with the `evictCursor*` and `*CursorWindowSize` parameters.
-
-The cursor position is an ordering tuple: the value of the sort column on the last row of the page,
-plus the value of the first configured field on the same row.
-The first configured field must be stable and unique (such as `id` or `createdDate`),
-because it is appended to every cursor query's `ORDER BY` as an ascending tiebreaker, which makes the ordering total.
-The cursor predicate is then lexicographic:
-
-[source]
-----
-sort > value OR (sort = value AND tiebreaker > tiebreakerValue)
-----
-
-It is reversed for descending order, so rows whose sort value equals the value at the page boundary are never skipped or repeated,
-even when the sort column has duplicates that span a page boundary.
