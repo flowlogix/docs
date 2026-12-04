@@ -113,6 +113,24 @@ include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jee
 ----
 https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
 
+.Criteria queries from a function
+`createQuery(criteria)` creates a query that selects the entity and passes the `CriteriaQuery` and its `Root` to a function, which adds restrictions and ordering. The functions are plain `BiConsumer` instances, composed with `andThen()`, and the same function can be passed to `getResultCount(criteria)` to count the results.
+[source,java]
+.Criteria query from a function example
+----
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoCreateQuery,indent=0]
+----
+https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
+
+.Criteria API extension methods
+`CriteriaExtensions` has the same operations as static methods that do not need a finder. `createQuery(builder, entityClass, criteria)` is the implementation of the https://github.com/jakartaee/persistence/discussions/1241[API proposed for Jakarta Persistence^], `CriteriaBuilder.createQuery(Class, BiConsumer)`, and `executeIn(query, entityManager)` creates the `TypedQuery`. With Lombok's `@ExtensionMethod(CriteriaExtensions.class)` on the class, they are called as if `CriteriaBuilder` and `CriteriaQuery` declared them.
+[source,java]
+.Extension methods example
+----
+include::../modules/flowlogix/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[tags=daoExecuteIn,indent=0]
+----
+https://github.com/flowlogix/flowlogix/tree/main/flowlogix-jee/src/demo/java/com/flowlogix/demo/jeedao/UserDAO.java[Full Demo on GitHub^]
+
 There are many ways to implement the Data-Access-Object pattern in Java. Most of them require to implement an interface, have some kind of bytecode generation magic or inherit from a base class. FlowLogix takes a different approach. The amount of magic is totally up to the developers. If none of the below approaches work, your DAO can simply inherit from `InheritableDaoHelper`, and initialize the `jpaFinder` protected field in your `@PostConstruct` method.
 
 You can leverage Project Lombok @Delegate annotation to transparently implement Data Access Objects without any specific requirements. Alternatively, developers can write manual forwarder methods, dynamic proxies, or
