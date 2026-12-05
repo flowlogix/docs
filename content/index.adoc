@@ -47,9 +47,9 @@ Your coding agent sets up projects and builds without generating boilerplate in 
 == No-boilerplate Jakarta EE applications
 
 [.cards.cards-2]
-* link:jpa[Data Access with JPA] +
+* link:jpa[No-Boilerplate Data Access with JPA] +
 Composable, type-safe Criteria queries, without DAO boilerplate.
-* link:lazy-data-model[PrimeFaces Lazy Data Model] +
+* link:lazy-data-model[Injectable PrimeFaces Lazy Data Model] +
 A JPA entity becomes a lazy-loaded PrimeFaces table in a few lines of code.
 * link:faces[Jakarta Faces Configuration] +
 Development mode, minified assets and Facelets settings, set up for you.

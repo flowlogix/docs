@@ -1,4 +1,4 @@
-:jbake-title: Data Access with JPA
+:jbake-title: No-Boilerplate Data Access with JPA
 :jbake-type: page_toc
 :jbake-status: published
 :jbake-description: Composable, type-safe Criteria queries, and Data Access Objects built by delegation, without DAO boilerplate.

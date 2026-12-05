@@ -1,4 +1,4 @@
-:jbake-title: PrimeFaces Lazy Data Model
+:jbake-title: Injectable PrimeFaces Lazy Data Model
 :jbake-type: page_toc
 :jbake-status: published
 :jbake-description: Turn a JPA entity into a lazy-loaded PrimeFaces table with paging, sorting, filtering and cursor pagination, in a few lines of code.

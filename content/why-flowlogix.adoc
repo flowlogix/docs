@@ -164,8 +164,8 @@ in versions that work together, without tracking each one yourself.
 
 The link:components[Jakarta EE Components] are the building blocks every Jakarta EE application ends up writing by hand, ready to use:
 
-* link:jpa[Data access with JPA]: Data Access Objects built by delegation, and queries composed from small, reusable pieces.
-* link:lazy-data-model[PrimeFaces Lazy Data Model]: DataTables backed by JPA, injectable with CDI, and safe in clustered sessions.
+* link:jpa[No-boilerplate data access with JPA]: Data Access Objects built by delegation, and queries composed from small, reusable pieces.
+* link:lazy-data-model[Injectable PrimeFaces Lazy Data Model]: DataTables backed by JPA, and safe in clustered sessions.
 `flowlogix-datamodel` builds on `flowlogix-jee`.
 * link:faces[Jakarta Faces configuration]: development mode, minified assets and Facelets settings, configured for you.
 * link:testing[Integration testing]: tests against real servers, with no deployment code to write.
@@ -217,10 +217,10 @@ The libraries work with any Maven build, and the parent POMs and dependency chai
 | `payara-pom` or `glassfish-pom`, and <<section-dev-mode,`server:dev`>>
 
 | Less Data Access Object code
-| link:jpa[Data Access with JPA]
+| link:jpa[No-Boilerplate Data Access with JPA]
 
 | PrimeFaces DataTables backed by JPA
-| link:lazy-data-model[PrimeFaces Lazy Data Model]
+| link:lazy-data-model[Injectable PrimeFaces Lazy Data Model]
 
 | Your coding agent to set all of this up
 | link:skills[Agent Skills]
