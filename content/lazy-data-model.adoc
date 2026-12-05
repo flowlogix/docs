@@ -163,9 +163,11 @@ include::{src}/FilteringDataModel.java[tags=filtering]
 === Cursor pagination
 
 With large datasets, cursor pagination performs better than offset pagination. It also works with infinite scroll.
-It requires Flow Logix DataModel 11.2 or newer.
+It requires Flow Logix DataModel 11.2 or newer. The `Field.of()` and `create(Field...)` forms shown here require 11.8 or newer.
 
-To use it, add `cursor(CursorPagination.create(List<Field>, ...))` to the model's initializer.
+To use it, add `cursor(CursorPagination.create(Field.of(...), ...))` to the model's initializer.
+Each field pairs a static metamodel attribute with its getter, for example `Field.of(() -> UserEntity_.id, UserEntity::getId)`.
+The compiler checks that the attribute and the getter belong to the same entity and have the same type.
 The order of the fields matters:
 
 * The first field is the default cursor and the unique tiebreaker.
@@ -185,6 +187,16 @@ include::{src}/CursorDataModel.java[tags=usage]
 ----
 
 Here, cursor pagination is used when the data is unsorted, or sorted by `UserEntity.id`.
+
+To set other options, such as `conditional` or the cache eviction parameters, use the configuration form instead:
+
+[source,java]
+----
+CursorPagination.create(config -> config
+        .supportedField(Field.of(() -> UserEntity_.id, UserEntity::getId))
+        .evictCursorCacheBehind(true)
+        .build())
+----
 
 NOTE: A high-priority application sort is not supported with cursor pagination, and is ignored when it is enabled,
 because the high-priority sort would have to be the same as the cursor field, and changing it would cause unexpected behavior.
