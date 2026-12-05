@@ -33,7 +33,7 @@ Your pom.xml holds a name, a parent and dependencies. Tests need no deployment c
 Less code to maintain and secure, and less for your coding agent to read and write.
 
 [[section-start]]
-== No-boilerplate projects
+== No-Boilerplate projects
 
 [.cards]
 * link:starter[Project Starter] +
@@ -44,7 +44,7 @@ Create the same project from your terminal or from scripts.
 Your coding agent sets up projects and builds without generating boilerplate in the first place.
 
 [[section-libraries]]
-== No-boilerplate Jakarta EE applications
+== No-Boilerplate Jakarta EE applications
 
 [.cards.cards-2]
 * link:jpa[No-Boilerplate Data Access with JPA] +
@@ -57,7 +57,7 @@ Development mode, minified assets and Facelets settings, set up for you.
 Tests against real servers, with no deployment code and no configuration.
 
 [[section-build]]
-== No-boilerplate builds
+== No-Boilerplate builds
 
 [.cards]
 * link:base-pom[Base POM] +

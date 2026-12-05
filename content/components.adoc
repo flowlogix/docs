@@ -18,7 +18,7 @@ and stays out of your way otherwise.
 |===
 | Area | What you get
 
-| link:jpa[No-boilerplate data access with JPA]
+| link:jpa[No-Boilerplate Data Access with JPA]
 | Composable `findAll()`, `findRange()` and `count()` queries, and Data Access Objects built by delegation instead of inheritance.
 Type-safe native SQL queries through generics.
 
