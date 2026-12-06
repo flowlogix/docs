@@ -20,7 +20,7 @@ Your entity classes and the model's initialization lambdas don't need to be seri
 == Why not PrimeFaces' own JPA model?
 
 PrimeFaces now provides its own
-link:https://www.javadoc.io/doc/org.primefaces/primefaces/latest/org/primefaces/model/JpaLazyDataModel.html[`JpaLazyDataModel`^].
+link:https://www.javadoc.io/doc/org.primefaces/primefaces/latest/org/primefaces/model/JPALazyDataModel.html[`JPALazyDataModel`^].
 Flow Logix `JPALazyDataModel` predates it.
 Our model is simpler to use, more compact and, above all, can be injected with CDI.
 It is unique in not requiring your entities to be serializable.
