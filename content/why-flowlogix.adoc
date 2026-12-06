@@ -56,11 +56,11 @@ The link:skills[Agent Skills] teach Claude Code and other agents to use these to
 so the boilerplate is never generated in the first place.
 
 [[section-dev-loop]]
-=== A modern development loop on classic application servers
+=== A modern development loop comes to application servers
 
-Jakarta EE on a traditional application server has long had a slower edit-and-run cycle than newer frameworks.
+Jakarta EE on an application server has long had a slower edit-and-run cycle.
 Flow Logix closes that gap: <<section-dev-mode,`server:dev`>> deploys to Payara or GlassFish,
-then recompiles, redeploys and reloads the browser as you change the code.
+then reloads the browser as you change the code, recompiling and reloading the application only when the code changes, in milliseconds.
 You keep the standards, the application server and its operational strengths, without the slow feedback loop.
 
 [[section-standard]]
@@ -181,10 +181,10 @@ With `payara-pom` or `glassfish-pom`, one command gives you a fast edit-and-relo
 ----
 
 It deploys your application to Payara or GlassFish and opens it in your browser.
-It then watches `src/main` for changes, recompiles and redeploys when needed, and reloads the page.
-The `server:dev` goal comes from the `container-deploy-plugin`, which the server parent POMs configure for you.
-
-For Quarkus projects, use Quarkus' own `./mvnw quarkus:dev` instead.
+Then, every time you update the sources, it reloads the page for you, the way JavaScript dev servers do.
+When the code changes, it also recompiles, reloads the application and runs your tests.
+Quarkus dev mode waits for you to refresh the browser manually.
+See link:dev-mode[Dev Mode] for how it works, its goals and its options.
 
 [[section-start]]
 == Starting points

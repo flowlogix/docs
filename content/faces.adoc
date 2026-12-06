@@ -113,7 +113,7 @@ Both are configurable with `web.xml` context parameters.
 
 Jakarta Faces caches Facelets templates for 2 seconds in development mode, and indefinitely in production mode.
 In development mode, Flow Logix sets `jakarta.faces.FACELETS_REFRESH_PERIOD` to zero, which disables the cache completely.
-This is critical for live reload.
+This is critical for link:dev-mode#section-live-reload[live reload].
 
 To keep the cache in development mode, set this parameter, which has no effect in production mode:
 

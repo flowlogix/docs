@@ -35,6 +35,8 @@ From the generated project directory, run:
 ./mvnw package server:dev
 ----
 
+This starts link:dev-mode[Dev Mode], which reloads the page in your browser as you change the code.
+
 For a project generated with the Quarkus base POM, run:
 
 [source,shell]

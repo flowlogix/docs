@@ -9,6 +9,7 @@
 - [Project Starter](https://docs.flowlogix.com/starter): JStarter, the project generator at https://start.flowlogix.com
 - [JStarter CLI](https://docs.flowlogix.com/jstarter-cli): generate projects from the command line
 - [Agent Skills](https://docs.flowlogix.com/skills): skills that let coding agents create projects and maintain their builds
+- [Dev Mode](https://docs.flowlogix.com/dev-mode): `./mvnw package server:dev` runs a Jakarta EE application on Payara or GlassFish, then reloads the browser on every change, recompiling, reloading the application and running the tests when the code changes (container-deploy-plugin)
 
 ## Jakarta EE Components
 

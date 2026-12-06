@@ -19,6 +19,8 @@ Only a JDK is required.
 ./mvnw package server:dev
 ----
 
+link:dev-mode[Dev Mode] starts the server, opens your application, and reloads the page as you change the code.
+
 // Each card is a list item: its link becomes the card title, and the text after "+" its description.
 
 [[section-why]]

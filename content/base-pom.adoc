@@ -62,10 +62,11 @@ Choose how the server runs with a profile:
 * `server-remote`: test against a remote server.
 * `server-docker`: test in a Docker container.
 
-They also provide development mode, through the `container-deploy-plugin`.
+They also provide link:dev-mode[Dev Mode], through the link:https://github.com/flowlogix/container-deploy-plugin[`container-deploy-plugin`^].
 `./mvnw package server:dev` deploys your application, opens it in the browser,
-and redeploys it with live reload as you change the code.
-See link:why-flowlogix#section-dev-mode[Development mode].
+then reloads the page as you update the code.
+When the code changes, it also recompiles and reloads the application in milliseconds.
+Your tests run after the page reloads, so you see your change without waiting for them.
 
 === `quarkus-pom`
 
@@ -466,13 +467,14 @@ Code in this directory can be used in documentation or as Javadoc snippets.
 It is built and tested with the project, but isn't included in the final artifact,
 so example code doesn't affect the artifact's size or dependencies.
 
-What does the `skinny-war` profile do?::
-Activated with `-Dskinny.war`, it builds the WAR without the JARs in `WEB-INF/lib`.
+[[section-skinny-war]]What does the `skinny-war` profile do?::
+Activated with `-Dskinny.war`, it builds the WAR without the dependency JARs in `WEB-INF/lib`.
 The dependencies can then be deployed once to the application server's library directory,
-so the WAR becomes very small and redeploys quickly during development.
+so the WAR becomes very small and redeploys in milliseconds during development.
+`./mvnw server:deps server:restart` copies them to the server and loads them. See link:dev-mode#section-warlibs[Dependencies on the server].
 Which libraries a server can share is vendor-specific and not guaranteed by the Jakarta EE specification,
 so this is intended for development rather than production.
 It is equivalent to `-Dmaven.war.packagingExcludes=WEB-INF/lib/*.jar`.
-For WARs packaged inside an EAR, use `ear.skinnyWars` instead.
+For WARs packaged inside an EAR, use `ear.skinnyWars` instead, which is on by default.
 
 include::../snippets/support.adoc[]
