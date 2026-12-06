@@ -13,7 +13,7 @@
 *Apache Shiro PMC Chair · Maintainer of Arquillian Drone & Graphene · Founder of Flow Logix*
 
 I maintain open source Java infrastructure that many applications depend on, and I build tools that
-remove the boilerplate around it. My open source work can be sponsored via link:https://www.flowlogix.com[Flow Logix^].
+remove the boilerplate around it. If my work helps you, please sponsor it via link:https://www.flowlogix.com[Flow Logix^].
 
 [[section-projects]]
 == Projects
