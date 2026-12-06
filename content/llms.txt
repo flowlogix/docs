@@ -1,0 +1,35 @@
+# Flow Logix
+
+> No-Boilerplate Java. Flow Logix takes the build, test, data access and CRUD plumbing out of Java, Jakarta EE and Quarkus projects. Less code means less to maintain, less to secure and fewer AI tokens to pay for.
+
+## Get started
+
+- [Overview](https://docs.flowlogix.com/): what Flow Logix is and a quick start
+- [Why Flow Logix](https://docs.flowlogix.com/why-flowlogix): positioning and architecture
+- [Project Starter](https://docs.flowlogix.com/starter): JStarter, the project generator at https://start.flowlogix.com
+- [JStarter CLI](https://docs.flowlogix.com/jstarter-cli): generate projects from the command line
+- [Agent Skills](https://docs.flowlogix.com/skills): skills that let coding agents create projects and maintain their builds
+
+## Jakarta EE Components
+
+- [Introduction](https://docs.flowlogix.com/components): installation, compatibility and the Flow Logix BOM
+- [Data Access with JPA](https://docs.flowlogix.com/jpa): no-boilerplate JPA finders and native queries
+- [Injectable PrimeFaces Lazy Data Model](https://docs.flowlogix.com/lazy-data-model): JPA-backed lazy data model, including cursor pagination
+- [Jakarta Faces Configuration](https://docs.flowlogix.com/faces): Faces, OmniFaces and PrimeFaces settings
+- [Integration Testing](https://docs.flowlogix.com/testing): Arquillian, Testcontainers and UI tests with two annotations
+- [Utilities](https://docs.flowlogix.com/utilities)
+
+## Maven Build
+
+- [Base POM](https://docs.flowlogix.com/base-pom): parent POMs (base-pom, infra-pom, payara-pom, glassfish-pom, quarkus-pom) that carry the build
+- [Dependency Chains](https://docs.flowlogix.com/depchains): one dependency for unit tests, integration tests and more
+
+## People
+
+- [Lenny Primak](https://docs.flowlogix.com/about): Apache Shiro PMC Chair; maintainer of Arquillian Drone and Graphene; founder of Flow Logix; creator of JStarter, Base POM and Dependency Chains
+
+## Optional
+
+- [Source code](https://github.com/flowlogix)
+- [Articles on foojay](https://foojay.io/today/author/lenny-primak/)
+- [Privacy Policy](https://docs.flowlogix.com/privacy)

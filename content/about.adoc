@@ -1,0 +1,59 @@
+:jbake-title: About Lenny Primak
+:jbake-type: page_toc
+:jbake-status: published
+:jbake-description: Lenny Primak: Apache Shiro PMC Chair, maintainer of Arquillian Drone and Graphene, founder of Flow Logix and creator of JStarter.
+:jbake-keywords: lenny primak lprimak apache shiro pmc chair arquillian drone graphene maintainer flow logix jstarter jakarta ee
+
+:toc:
+:sectanchors:
+
+[[section-about]]
+== Lenny Primak
+
+*Apache Shiro PMC Chair · Maintainer of Arquillian Drone & Graphene · Founder of Flow Logix*
+
+I maintain open source Java infrastructure that many applications depend on, and I build tools that
+remove the boilerplate around it. My open source work can be sponsored via link:https://www.flowlogix.com[Flow Logix^].
+
+[[section-projects]]
+== Projects
+
+[cols="1,3"]
+|===
+| Project | My role
+
+| link:https://shiro.apache.org[Apache Shiro^]
+| PMC Chair. Java security framework for authentication, authorization, sessions and cryptography.
+
+| link:https://github.com/arquillian/arquillian-extension-drone[Arquillian Drone^]
+| Maintainer. Manages WebDriver browsers in Arquillian tests.
+
+| link:https://github.com/arquillian/arquillian-graphene[Arquillian Graphene^]
+| Maintainer. Page objects and AJAX-ready WebDriver API for functional tests.
+
+| link:components[Flow Logix Jakarta EE Components]
+| Creator. No-boilerplate data access with JPA, an injectable PrimeFaces lazy data model, Faces configuration and integration testing.
+
+| link:starter[JStarter]
+| Creator. Generates Java, Jakarta EE and Quarkus projects with the build, tests and coverage already set up,
+from the link:https://start.flowlogix.com[website^], the link:jstarter-cli[CLI] or link:skills[agent skills].
+
+| link:base-pom[Base POM] and link:depchains[Dependency Chains]
+| Creator. Parent POMs and dependency chains that carry the build, so a project's own `pom.xml` stays small.
+|===
+
+I also contribute to Jakarta EE, Jersey, Weld, Grizzly, Payara and Hazelcast.
+
+[[section-writing]]
+== Writing
+
+I write about Java, Jakarta EE and Maven on link:https://foojay.io/today/author/lenny-primak/[foojay^].
+
+[[section-elsewhere]]
+== Elsewhere
+
+* link:https://github.com/lprimak[GitHub^]
+* link:https://www.linkedin.com/in/lprimak/[LinkedIn^]
+* link:https://mastodon.social/@lprimak[Mastodon^]
+* link:https://www.youtube.com/@lprimak[YouTube^]
+* link:https://github.com/sponsors/lprimak[GitHub Sponsors^]
