@@ -163,43 +163,72 @@ include::{src}/FilteringDataModel.java[tags=filtering]
 === Cursor pagination
 
 With large datasets, cursor pagination performs better than offset pagination. It also works with infinite scroll.
-It requires Flow Logix DataModel 11.2 or newer. The `Field.of()` and `create(Field...)` forms shown here require 11.8 or newer.
+It requires Flow Logix DataModel 11.2 or newer. Configuring it with an annotation requires 11.9 or newer.
 
-To use it, add `cursor(CursorPagination.create(Field.of(...), ...))` to the model's initializer.
-Each field pairs a static metamodel attribute with its getter, for example `Field.of(() -> UserEntity_.id, UserEntity::getId)`.
-The compiler checks that the attribute and the getter belong to the same entity and have the same type.
+Turn it on with `@LazyModelConfig` on the injected model. No code is needed:
+
+[source,java]
+----
+include::{src}/AnnotatedCursorDataModel.java[tags=annotation]
+----
+
+[cols="2,5"]
+|===
+| Attribute | Description
+
+| `cursorPagination`
+| Use the entity's `@Id` as the cursor.
+Composite keys (`@IdClass` or `@EmbeddedId`) aren't supported; use `cursorFields` instead.
+
+| `cursorFields`
+| The cursor fields, such as `{UserEntity_.ID, UserEntity_.ZIP_CODE}`. Turns cursor pagination on by itself.
+
+| `cursorDescending`
+| Sort by the first cursor field in descending order when the table isn't sorted. The default is `false`.
+A sort from PrimeFaces, such as clicking a column or the table's `sortBy`, always takes priority.
+|===
+
 The order of the fields matters:
 
-* The first field is the default cursor and the unique tiebreaker.
+* The first field is the default cursor and the unique tiebreaker, so it must be stable and unique, such as `id`.
 When the user hasn't chosen a sort order, the data is sorted by this field, which cursor pagination requires.
 * When the user sorts by another field in the list, that field may be used as the cursor instead.
 * When the user sorts by a field that isn't in the list, the model falls back to offset pagination.
 
 Cursor pagination works best when the fields used for sorting are indexed in the database.
 
-[source,java]
-.UserViewer.java
-----
-@Named
-@ViewScoped
-public class UserViewer implements Serializable {
-include::{src}/CursorDataModel.java[tags=usage]
-----
-
-Here, cursor pagination is used when the data is unsorted, or sorted by `UserEntity.id`.
-
-To set other options, such as `conditional` or the cache eviction parameters, use the configuration form instead:
-
-[source,java]
-----
-CursorPagination.create(config -> config
-        .supportedField(Field.of(() -> UserEntity_.id, UserEntity::getId))
-        .evictCursorCacheBehind(true)
-        .build())
-----
+Name the fields with the constants generated in the static metamodel, such as `UserEntity_.ID`, so the compiler checks the names.
+Dotted names, such as `address.city`, work for embedded attributes and to-one associations.
+Fields are resolved with the JPA metamodel when the first query runs, and fail there if they don't exist,
+aren't single-valued, or aren't `Comparable`.
+Values are read through the same field or getter the persistence provider uses,
+so the cursor always holds the value the database compares against.
+Cursor fields must be loaded: a lazily fetched attribute fails instead of giving a wrong cursor.
 
 NOTE: A high-priority application sort is not supported with cursor pagination, and is ignored when it is enabled,
 because the high-priority sort would have to be the same as the cursor field, and changing it would cause unexpected behavior.
+
+[[section-cursor-code]]
+==== Configure in code
+
+Only use code when the annotation isn't enough: for the `conditional` or cache eviction options,
+or for a model <<section-direct-creation,created without injection>>.
+Add `cursor(...)` to the model's initializer. Configuration in `initialize()` overrides the annotation.
+
+[source,java]
+----
+userModel.initialize(builder -> builder
+        .cursor(CursorPagination.create(config -> config
+                .supportedField(Field.of(() -> UserEntity_.id, UserEntity::getId))
+                .evictCursorCacheBehind(true)
+                .build()))
+        .build());
+----
+
+`Field.of(...)` pairs a static metamodel attribute with its getter, and the compiler checks that they match.
+`Field.named(UserEntity_.ID)` and `Field.id()` work the same way as the annotation.
+Without other options, `CursorPagination.create(Field.of(...), ...)` takes the fields directly.
+The `Field.of()` and `create(Field...)` forms require 11.8 or newer.
 
 [[section-cursor-how]]
 ==== How it works
@@ -210,7 +239,7 @@ so the database can go straight to the next rows. This keeps response times fast
 
 Each time a page of data arrives, its last cursor value is cached.
 Keep cursor values small, such as an integer, UUID or short string, so the cursor cache doesn't use too much memory.
-Cache eviction can be configured with the `evictCursor*` and `*CursorWindowSize` parameters.
+Cache eviction can be <<section-cursor-code,configured in code>> with the `evictCursor*` and `*CursorWindowSize` parameters.
 
 The cursor position is an ordering tuple: the value of the sort column on the last row of the page,
 plus the value of the first configured field on the same row.
