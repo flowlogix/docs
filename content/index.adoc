@@ -66,3 +66,15 @@ Tests against real servers, with no deployment code and no configuration.
 Your pom.xml shrinks to a few lines: its name, its parent and its dependencies.
 * link:depchains[Dependency Chains] +
 A long list of test dependencies becomes one.
+
+[[section-sponsors]]
+== Sponsors
+
+image::img/herodevs-logo-light.png[HeroDevs,240,link=https://www.herodevs.com/,window=_blank,role=logo-light]
+
+image::img/herodevs-logo-dark.png[HeroDevs,240,link=https://www.herodevs.com/,window=_blank,role=logo-dark]
+
+link:https://www.herodevs.com/[HeroDevs^] sponsors Flow Logix and is an Early Remediation Provider.
+HeroDevs receives details of reported vulnerabilities under embargo, as described in our
+link:https://github.com/flowlogix/flowlogix/blob/main/SECURITY.adoc[security policy^],
+and helps fix them before public disclosure. All fixes ship in the public release.
