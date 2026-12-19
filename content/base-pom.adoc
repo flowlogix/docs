@@ -52,6 +52,7 @@ An opinionated infrastructure POM that provides a solid foundation for building 
 * *Code coverage*: measures and reports code coverage with JaCoCo.
 * *Dependency management*: manages common dependencies, such as Jakarta EE, Lombok and Mockito.
 * *Release management*: simplifies releases, with preconfigured profiles for deploying to various repositories.
+* *Build information*: preconfigures the `git-commit-id-maven-plugin`, so the version and commit are available at runtime. See <<section-git-properties,how to turn it on>>.
 
 === `payara-pom` and `glassfish-pom`
 
@@ -466,6 +467,26 @@ It adds the `src/demo` directory to the source directories.
 Code in this directory can be used in documentation or as Javadoc snippets.
 It is built and tested with the project, but isn't included in the final artifact,
 so example code doesn't affect the artifact's size or dependencies.
+
+[[section-git-properties]]How do I show the version and commit in my application?::
+The `infra` POM preconfigures the `git-commit-id-maven-plugin`. Turn it on by adding it to your POM, no configuration is needed:
++
+[source,xml]
+----
+<build>
+    <plugins>
+        <plugin>
+            <groupId>io.github.git-commit-id</groupId>
+            <artifactId>git-commit-id-maven-plugin</artifactId>
+        </plugin>
+    </plugins>
+</build>
+----
++
+The build then writes `git.properties` to the classpath, with `git.build.version`, `git.commit.id.abbrev`, `git.commit.id.full`
+and `git.commit.time` (in UTC). Read it with `getClass().getClassLoader().getResourceAsStream("git.properties")`.
+To include more properties, add `<includeOnlyProperty>` entries to the plugin's `<includeOnlyProperties>` configuration.
+They are added to the defaults rather than replacing them.
 
 [[section-skinny-war]]What does the `skinny-war` profile do?::
 Activated with `-Dskinny.war`, it builds the WAR without the dependency JARs in `WEB-INF/lib`.
