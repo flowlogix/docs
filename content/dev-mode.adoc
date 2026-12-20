@@ -1,8 +1,8 @@
 :jbake-title: Dev Mode
 :jbake-type: page_toc
 :jbake-status: published
-:jbake-description: server:dev runs your Jakarta EE application on Payara or GlassFish, then reloads the browser as you change the code, recompiling, reloading the application and running your tests when the code changes. No server scripts to write.
-:jbake-keywords: server:dev dev mode live reload hot reload jakarta ee payara glassfish container-deploy-plugin maven
+:jbake-description: server:dev runs your Jakarta EE application on Payara, GlassFish, WildFly or Open Liberty, then reloads the browser as you change the code, recompiling, reloading the application and running your tests when the code changes. No server scripts to write.
+:jbake-keywords: server:dev dev mode live reload hot reload jakarta ee payara glassfish wildfly open liberty container-deploy-plugin maven
 
 :toc:
 :sectanchors:
@@ -15,12 +15,12 @@ One command takes a Jakarta EE project from source to a running application, and
 ./mvnw package server:dev
 ----
 
-It starts Payara or GlassFish, deploys your application and opens it in the browser.
+It starts Payara, GlassFish, WildFly or Open Liberty, deploys your application and opens it in the browser.
 Then it watches `src/main`. When you save a change, it reloads the page. If the code changed, it first recompiles and reloads the application, and then runs your tests.
 There are no server scripts, IDE plugins or deployment descriptors to write.
 
 `server:dev` comes from the link:{plugin}[Container Deploy Plugin^].
-The link:base-pom#section-modules[`payara-pom` and `glassfish-pom`] parent POMs include it,
+The link:base-pom#section-modules[`payara-pom`, `glassfish-pom`, `wildfly-pom` and `openliberty-pom`] parent POMs include it,
 so every project created by the link:starter[JStarter] already has it.
 
 TIP: With link:https://github.com/apache/maven-mvnd[mvnd^] installed, `mvnd package server:dev` starts even faster.
@@ -46,7 +46,7 @@ since the server-side code may have changed.
 Quarkus dev mode recompiles your code when you refresh the browser:
 the link:https://quarkus.io/guides/getting-started/[Quarkus guide^] says to edit, save, and refresh.
 `server:dev` refreshes the browser for you, and runs your tests on every change.
-That brings the Quarkus loop, and then some, to standard Jakarta EE applications on Payara and GlassFish.
+That brings the Quarkus loop, and then some, to standard Jakarta EE applications on Payara, GlassFish, WildFly and Open Liberty.
 For Quarkus projects, keep using `./mvnw quarkus:dev`.
 
 [[section-how-it-works]]
@@ -175,28 +175,44 @@ Set options on the command line with `-D`, or as properties in your `pom.xml`.
 |===
 | Property | Description | Default
 
+| `server.type`
+| The type of the server: `wildfly` or `openliberty`. Payara and GlassFish need none. The server parent POMs set it.
+| Payara or GlassFish
+
 | `server.adminUrl`
 | The server's administration URL
-| `\http://localhost:4848`
+| `\http://localhost:4848`, `\http://localhost:9990` on WildFly, `\https://localhost:9443` on Open Liberty
 
 | `server.httpPort`
 | The HTTP port the application runs on
-| `8080`
+| `8080`, `9080` on Open Liberty
+
+| `server.adminUser`
+| The administrator of the server, on Open Liberty only. The plugin adds this user to a server that it starts.
+| `admin`
+
+| `server.adminPassword`
+| The password of the administrator, on Open Liberty only
+| `admin`
+
+| `server.startTimeout`
+| How long to wait for the server, or for an application on Open Liberty, to start, in seconds
+| `120`
 
 | `server.force`
-| Deploy even if the server says the application is already deployed
+| Deploy even if the server says the application is already deployed, on Payara and GlassFish only
 | `false`
 
 | `server.warlibs`
-| Use the libraries in the server's `lib/warlibs` directory
+| Use the libraries in the server's `lib/warlibs` directory, on Payara only
 | `true`
 
 | `server.availabilityenabled`
-| Enable availability (session replication) for the deployed application
+| Enable availability (session replication) for the deployed application, on Payara and GlassFish only
 | `true`
 
 | `server.keepstate`
-| Keep the application's state on redeploy, as an alternative to availability
+| Keep the application's state on redeploy, as an alternative to availability, on Payara and GlassFish only
 | `false`
 
 | `watcher-delay`
@@ -217,7 +233,7 @@ The link:{plugin}[plugin's README^] lists every option.
 [[section-without-parent]]
 == Use it without the Flow Logix parent POMs
 
-The plugin works with any Payara or GlassFish project. Add it to your `pom.xml`:
+The plugin works with any Payara, GlassFish, WildFly or Open Liberty project. Add it to your `pom.xml`:
 
 [source,xml]
 ----
@@ -234,6 +250,8 @@ The plugin works with any Payara or GlassFish project. Add it to your `pom.xml`:
 
 Without the link:base-pom#section-modules[server parent POMs], the plugin can't download or start the server for you,
 because they configure the server's version, download and domain.
-Start Payara or GlassFish yourself, and the plugin connects to it at `server.adminUrl`.
+Start the server yourself, and the plugin connects to it at `server.adminUrl`.
+For WildFly or Open Liberty, set `server.type` as well.
+An Open Liberty server that the plugin did not start needs the configuration that the link:{plugin}[plugin's README^] shows.
 
 include::../snippets/support.adoc[]
