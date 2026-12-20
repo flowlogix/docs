@@ -29,7 +29,7 @@ it contains the project's name, its parent and its dependencies.
 | Projects that want an opinionated setup, with many features and preconfigured defaults for testing, code coverage, dependency management and releases.
 
 | `payara-pom`, `glassfish-pom`, `wildfly-pom`, `openliberty-pom`
-| Jakarta EE applications that run on Payara, GlassFish, WildFly or Open Liberty, including their integration tests.
+| Jakarta EE applications that run on an application server, including their integration tests.
 
 | `quarkus-pom`
 | Quarkus applications.
@@ -54,10 +54,10 @@ An opinionated infrastructure POM that provides a solid foundation for building 
 * *Release management*: simplifies releases, with preconfigured profiles for deploying to various repositories.
 * *Build information*: preconfigures the `git-commit-id-maven-plugin`, so the version and commit are available at runtime. See <<section-git-properties,how to turn it on>>.
 
-=== `payara-pom`, `glassfish-pom`, `wildfly-pom` and `openliberty-pom`
+=== Application server POMs
 
-A preconfigured environment for running integration tests with Payara, GlassFish, WildFly or Open Liberty.
-All four are used the same way, with the same profiles and properties.
+A preconfigured environment for running integration tests with an application server.
+All of them are used the same way, with the same profiles and properties.
 Without a profile, the build downloads the server, starts it, runs the integration tests and stops it.
 Choose another way to run the server with a profile:
 
@@ -377,7 +377,7 @@ The `infra-pom` module defines the following properties. Where a plugin has its 
 |===
 
 [[section-variables-server]]
-=== `payara-pom`, `glassfish-pom`, `wildfly-pom` and `openliberty-pom`
+=== Application server POMs
 
 The server modules define the following properties:
 

@@ -20,7 +20,7 @@ Then it watches `src/main`. When you save a change, it reloads the page. If the 
 There are no server scripts, IDE plugins or deployment descriptors to write.
 
 `server:dev` comes from the link:{plugin}[Container Deploy Plugin^].
-The link:base-pom#section-modules[`payara-pom`, `glassfish-pom`, `wildfly-pom` and `openliberty-pom`] parent POMs include it,
+The link:base-pom#section-modules[server parent POMs] include it,
 so every project created by the link:starter[JStarter] already has it.
 
 TIP: With link:https://github.com/apache/maven-mvnd[mvnd^] installed, `mvnd package server:dev` starts even faster.
@@ -46,7 +46,7 @@ since the server-side code may have changed.
 Quarkus dev mode recompiles your code when you refresh the browser:
 the link:https://quarkus.io/guides/getting-started/[Quarkus guide^] says to edit, save, and refresh.
 `server:dev` refreshes the browser for you, and runs your tests on every change.
-That brings the Quarkus loop, and then some, to standard Jakarta EE applications on Payara, GlassFish, WildFly and Open Liberty.
+That brings the Quarkus loop, and then some, to standard Jakarta EE applications on application servers.
 For Quarkus projects, keep using `./mvnw quarkus:dev`.
 
 [[section-how-it-works]]
@@ -233,7 +233,7 @@ The link:{plugin}[plugin's README^] lists every option.
 [[section-without-parent]]
 == Use it without the Flow Logix parent POMs
 
-The plugin works with any Payara, GlassFish, WildFly or Open Liberty project. Add it to your `pom.xml`:
+The plugin works with any Jakarta EE project, on every application server that it supports. Add it to your `pom.xml`:
 
 [source,xml]
 ----
@@ -251,7 +251,8 @@ The plugin works with any Payara, GlassFish, WildFly or Open Liberty project. Ad
 Without the link:base-pom#section-modules[server parent POMs], the plugin can't download or start the server for you,
 because they configure the server's version, download and domain.
 Start the server yourself, and the plugin connects to it at `server.adminUrl`.
-For WildFly or Open Liberty, set `server.type` as well.
+For a server other than Payara or GlassFish, set `server.type` as well.
+WildFly also needs its client libraries added to the plugin, as the link:{plugin}[plugin's README^] shows.
 An Open Liberty server that the plugin did not start needs the configuration that the link:{plugin}[plugin's README^] shows.
 
 include::../snippets/support.adoc[]
