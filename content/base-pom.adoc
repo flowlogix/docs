@@ -28,8 +28,8 @@ it contains the project's name, its parent and its dependencies.
 | `infra-pom`
 | Projects that want an opinionated setup, with many features and preconfigured defaults for testing, code coverage, dependency management and releases.
 
-| `payara-pom`, `glassfish-pom`
-| Jakarta EE applications that run on Payara or GlassFish Server, including their integration tests.
+| `payara-pom`, `glassfish-pom`, `wildfly-pom`, `openliberty-pom`
+| Jakarta EE applications that run on Payara, GlassFish, WildFly or Open Liberty, including their integration tests.
 
 | `quarkus-pom`
 | Quarkus applications.
@@ -37,7 +37,7 @@ it contains the project's name, its parent and its dependencies.
 
 The project also has these supporting modules:
 
-* `server-common`: the common base POM for Payara and GlassFish Server.
+* `server-common`: the common base POM for the application servers.
 * `checkstyle`: Checkstyle configuration that enforces a consistent code style.
 * `scripts`: helper scripts that set up repositories and JaCoCo code coverage. This is not a Maven module.
 
@@ -54,14 +54,19 @@ An opinionated infrastructure POM that provides a solid foundation for building 
 * *Release management*: simplifies releases, with preconfigured profiles for deploying to various repositories.
 * *Build information*: preconfigures the `git-commit-id-maven-plugin`, so the version and commit are available at runtime. See <<section-git-properties,how to turn it on>>.
 
-=== `payara-pom` and `glassfish-pom`
+=== `payara-pom`, `glassfish-pom`, `wildfly-pom` and `openliberty-pom`
 
-A preconfigured environment for running integration tests with Payara or GlassFish Server.
-Choose how the server runs with a profile:
+A preconfigured environment for running integration tests with Payara, GlassFish, WildFly or Open Liberty.
+All four are used the same way, with the same profiles and properties.
+Without a profile, the build downloads the server, starts it, runs the integration tests and stops it.
+Choose another way to run the server with a profile:
 
-* `server-local`: test against a local server.
+* `server-local`: test against a server that is already running on your machine.
 * `server-remote`: test against a remote server.
 * `server-docker`: test in a Docker container.
+
+A server that the build starts itself needs a JDK that the server supports, see `server.jdk.range`.
+The profiles have no such limit, because the build does not start the server.
 
 They also provide link:dev-mode[Dev Mode], through the link:https://github.com/flowlogix/container-deploy-plugin[`container-deploy-plugin`^].
 `./mvnw package server:dev` deploys your application, opens it in the browser,
@@ -372,24 +377,48 @@ The `infra-pom` module defines the following properties. Where a plugin has its 
 |===
 
 [[section-variables-server]]
-=== `payara-pom` and `glassfish-pom`
+=== `payara-pom`, `glassfish-pom`, `wildfly-pom` and `openliberty-pom`
 
-The `payara-pom` and `glassfish-pom` modules define the following properties:
+The server modules define the following properties:
 
 |===
 | Variable | Description
 
 | `server.start.disable`
-| Whether to disable starting Payara.
+| Whether to disable starting the server.
 
 | `server.start.skip`
-| Whether to skip starting Payara.
+| Whether to skip starting the server.
+
+| `server.jdk.range`
+| The JDK versions that a server started by the build runs on, as a Maven version range. The build fails early on any other JDK.
 
 | `payara.version`
 | The version of Payara to use.
 
 | `glassfish.version`
 | The version of GlassFish to use.
+
+| `wildfly.version`
+| The version of WildFly to use.
+
+| `hibernate.version`
+| The version of Hibernate ORM for the JPA static metamodel generator, in `wildfly-pom`. Keep it in sync with the one in `wildfly.version`.
+
+| `wildfly.server.config`
+| The configuration file of WildFly in `standalone/configuration`, `standalone.xml` by default. `standalone-full.xml` adds messaging.
+
+| `openliberty.version`
+| The version of Open Liberty to use.
+
+| `openliberty.runtime`
+| The runtime package of Open Liberty, `openliberty-jakartaee11` by default. Others include `openliberty-webProfile11`, and `openliberty-runtime`, which has every feature.
+
+| `openliberty.server.name`
+| The name of an Open Liberty server that the build did not start, `defaultServer` by default.
+
+| `openliberty.features`
+| The features of the Open Liberty server in the `server-docker` profile, separated by commas. Jakarta EE by default.
 
 | `root.basedir`
 | The base directory of the root project.
@@ -400,11 +429,14 @@ The `payara-pom` and `glassfish-pom` modules define the following properties:
 | `dependencies.markers-directory`
 | The markers directory for dependencies.
 
-| `payara.imageName`
-| The name of the Payara image to use.
+| `server.imageName`
+| The name of the image for the `server-docker` profile. Each server module sets its own, and Payara uses its default image when blank.
 
-| `glassfish.imageName`
-| The name of the GlassFish image to use.
+| `wildfly.image.jdk`
+| The JDK of the WildFly image, `jdk25` by default. It must not be older than `maven.compiler.release`.
+
+| `openliberty.image.variant`
+| The variant of the Open Liberty image, which includes its JDK, `full-java25-openj9-ubi-minimal` by default. Its JDK must not be older than `maven.compiler.release`.
 
 | `server.executable.suffix`
 | The suffix for the scripts of the server: `.bat` on Windows, `server.executable.suffix.unix` otherwise.
@@ -413,16 +445,34 @@ The `payara-pom` and `glassfish-pom` modules define the following properties:
 | The suffix for the scripts of the server on other systems, blank by default.
 
 | `server.start.executable`
-| The path to the executable that starts the server, `asadmin` by default.
+| The path to the executable that starts the server: `asadmin`, `standalone` for WildFly or `server` for Open Liberty.
+
+| `server.start.command`
+| The arguments that start the server, `start-domain` by default.
 
 | `server.stop.executable`
-| The path to the executable that stops the server, the same as the one that starts it by default.
+| The path to the executable that stops the server, the same as the one that starts it by default, and `jboss-cli` for WildFly.
+
+| `server.stop.command`
+| The arguments that stop the server, `stop-domain` by default.
+
+| `server.type`
+| The type of the server for link:dev-mode[Dev Mode]: `wildfly` or `openliberty`. Blank for Payara and GlassFish. Each server module sets its own.
 
 | `server.http.port`
-| The HTTP port for Payara.
+| The HTTP port of the server: `8080`, or `9080` for Open Liberty.
 
 | `server.https.port`
-| The HTTPS port for Payara.
+| The HTTPS port of the server: `8181`, or `9443` for Open Liberty.
+
+| `server.adminUser`
+| The administrator that the integration tests deploy as, to Payara and GlassFish in the `server-remote` and `server-docker` profiles, and to an Open Liberty server that the build did not start. link:dev-mode[Dev Mode] uses it for Open Liberty too. `admin` by default.
+
+| `server.adminPassword`
+| The password of the administrator, `admin` by default.
+
+| `server.adminHost`
+| The host that Open Liberty is managed on, `localhost` by default.
 
 | `testcontainers.skip`
 | Whether to skip Testcontainers.
@@ -445,7 +495,7 @@ You can override the default settings, such as the project's name, developers, `
 How is this different from basepom.org or other base POM projects?::
 This POM is designed to be minimal and flexible, with a focus on aggressively reducing the size of your project's POM.
 It doesn't include unnecessary dependencies or plugins, and it is designed to work with Maven 4.
-It also includes features that other base POM projects don't have, such as support for Payara Platform and Testcontainers.
+It also includes features that other base POM projects don't have, such as support for application servers and Testcontainers.
 
 I already have a parent POM. Can I use this one?::
 Yes. Use this POM as the parent of your project's parent POM, then remove the dependencies and plugins you no longer need.
