@@ -46,7 +46,7 @@ and Rerunner Jupiter to re-run failed tests.
 | `integration-test`
 | Integration tests with JUnit Jupiter
 | Everything in `unit-test`, plus Arquillian (including the JUnit 5 container and the Jakarta servlet protocol),
-Testcontainers, Selenium, and Flow Logix integrations for Testcontainers and Payara Server.
+Testcontainers, Selenium, and Flow Logix integrations that run the application server in a container.
 
 | `integration-test-ng`
 | Integration tests with TestNG
@@ -65,7 +65,37 @@ The `integration-test` chain gives you a realistic, reproducible environment for
 
 * *Arquillian* runs your tests inside a real application server, such as Payara.
 * *Testcontainers* starts Docker containers for external dependencies, such as databases, so each test run is isolated.
-* The `com.flowlogix.testcontainers` package integrates Testcontainers with Payara Server, which simplifies starting and stopping Payara for tests.
+* The `com.flowlogix.testcontainers` package starts the application server itself in a container, so the tests need no server installed.
+It works with Payara, GlassFish, WildFly and Open Liberty.
+
+The link:base-pom[server parent POMs] turn this on with the `server-docker` profile, and tell the tests which server and image to run.
+Without them, set these system properties for the tests:
+
+[cols="1,3", options="header"]
+|===
+| Property | Description
+
+| `test.containers.skip`
+| `true` runs the tests against a server that is already running, instead of starting a container.
+
+| `server.type`
+| `payara` (default), `glassfish`, `wildfly` or `openliberty`.
+
+| `server.image.name`
+| Image to run. Its JDK has to be able to run your classes, so not older than `maven.compiler.release`.
+
+| `server.memory.gb`
+| Memory limit of the container, 1.5 by default.
+
+| `wildfly.server.config`
+| WildFly only: configuration file of the server, `standalone-full.xml` for example.
+
+| `openliberty.features`
+| Open Liberty only: features of the server, separated by commas, `jakartaee-11.0` by default.
+|===
+
+WildFly and Open Liberty need no entries in `arquillian.xml` for this. The container tells Arquillian where the server is.
+On Open Liberty, Arquillian deploys over HTTPS, so the test JVM is made to trust the certificate of the container.
 
 To write the tests themselves with less code, see link:testing[Integration Testing with Arquillian].
 
