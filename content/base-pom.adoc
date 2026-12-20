@@ -407,7 +407,10 @@ The `payara-pom` and `glassfish-pom` modules define the following properties:
 | The name of the GlassFish image to use.
 
 | `server.executable.suffix`
-| The suffix for the scripts of the server, `.bat` on Windows.
+| The suffix for the scripts of the server: `.bat` on Windows, `server.executable.suffix.unix` otherwise.
+
+| `server.executable.suffix.unix`
+| The suffix for the scripts of the server on other systems, blank by default.
 
 | `server.start.executable`
 | The path to the executable that starts the server, `asadmin` by default.
