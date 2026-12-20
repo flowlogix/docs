@@ -406,11 +406,14 @@ The `payara-pom` and `glassfish-pom` modules define the following properties:
 | `glassfish.imageName`
 | The name of the GlassFish image to use.
 
-| `server.asadmin.executable.suffix`
-| The suffix for the `asadmin` executable.
+| `server.executable.suffix`
+| The suffix for the scripts of the server, `.bat` on Windows.
 
-| `server.asadmin.executable`
-| The path to the `asadmin` executable.
+| `server.start.executable`
+| The path to the executable that starts the server, `asadmin` by default.
+
+| `server.stop.executable`
+| The path to the executable that stops the server, the same as the one that starts it by default.
 
 | `server.http.port`
 | The HTTP port for Payara.
